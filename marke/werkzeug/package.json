@@ -1,0 +1,14 @@
+{
+  "name": "klarpixel-logo-werkzeug",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs .."
+  },
+  "devDependencies": {
+    "geist": "^1.9.2",
+    "opentype.js": "^2.0.0",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6"
+  }
+}
