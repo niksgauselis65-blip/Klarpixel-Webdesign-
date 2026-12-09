@@ -15,9 +15,19 @@ const url = externalUrl ?? `http://localhost:${PORT}/`
 
 let server
 if (!externalUrl) {
-  server = spawn("npx", ["next", "start", "-p", String(PORT)], {
-    stdio: "ignore",
-  })
+  // Läuft dort schon etwas, würde sonst ein alter Stand gemessen.
+  if (await isUp(url)) {
+    throw new Error(
+      `Port ${PORT} ist belegt. Bitte den dortigen Server beenden und erneut starten.`
+    )
+  }
+  // Next.js direkt mit Node starten (ohne npx-Wrapper), damit kill() den
+  // Server selbst beendet und kein Prozess mit altem Build weiterläuft.
+  server = spawn(
+    process.execPath,
+    ["node_modules/next/dist/bin/next", "start", "-p", String(PORT)],
+    { stdio: "ignore" }
+  )
   await waitFor(url)
 }
 
@@ -63,12 +73,20 @@ if (failed) {
   process.exit(1)
 }
 
+async function isUp(target) {
+  try {
+    return (await fetch(target)).ok
+  } catch {
+    return false
+  }
+}
+
 async function waitFor(target) {
   for (let i = 0; i < 60; i++) {
-    try {
-      const res = await fetch(target)
-      if (res.ok) return
-    } catch {}
+    if (server.exitCode !== null) {
+      throw new Error("Next.js-Server wurde unerwartet beendet.")
+    }
+    if (await isUp(target)) return
     await new Promise((r) => setTimeout(r, 500))
   }
   throw new Error(

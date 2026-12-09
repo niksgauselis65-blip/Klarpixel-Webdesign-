@@ -1,6 +1,6 @@
 "use server"
 
-import { z } from "zod"
+import * as z from "zod/mini"
 
 import { siteConfig } from "@/config/site"
 import { contactSchema } from "@/lib/contact-schema"

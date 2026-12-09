@@ -8,7 +8,7 @@ export function SiteFooter() {
   const { contact, address } = siteConfig
 
   return (
-    <footer className="bg-ink text-white">
+    <footer className="relative overflow-hidden bg-ink text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_auto]">
         <div>
           <Image
@@ -58,9 +58,14 @@ export function SiteFooter() {
           </ul>
         </nav>
       </div>
-      <p className="border-t border-white/10 py-6 text-center text-xs text-white/60">
+      <div className="mx-auto max-w-6xl border-t border-white/10 px-4 py-6 text-xs text-white/60 sm:px-6">
         © {siteConfig.name}
-      </p>
+      </div>
+      {/* Dekorativer Schriftzug als CSS-Inhalt: kein lesbarer Text. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none -mb-[0.22em] text-center text-[22vw] leading-none font-semibold tracking-[-0.06em] text-white/[0.035] select-none before:content-['klarpixel']"
+      />
     </footer>
   )
 }

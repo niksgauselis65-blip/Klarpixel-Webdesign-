@@ -33,6 +33,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ink: var(--ink);
+  --animate-marquee: marquee var(--duration) infinite linear;
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -137,11 +138,23 @@
   h1,
   h2,
   h3 {
-    @apply font-heading tracking-tight text-balance;
+    @apply font-heading tracking-tight text-balance break-words hyphens-auto;
   }
 }
 
-/* Fokus-Raster im Hero: Pixel werden nacheinander „scharf“. */
+/* ---------- Klarpixel-Animationen ---------- */
+
+/* Magic UI Marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+/* Fokus-Raster: Pixel werden nacheinander „scharf“. */
 @keyframes kp-focus {
   from {
     opacity: 0.08;
@@ -151,8 +164,132 @@
 .kp-pixel {
   animation: kp-focus 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+
+/* Wort im Hero wird scharf gestellt. */
+@keyframes kp-sharpen {
+  from {
+    filter: blur(12px);
+    opacity: 0.35;
+  }
+}
+.kp-sharpen {
+  display: inline-block;
+  animation: kp-sharpen 1.4s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Aufleuchtende Pixel im Hero-Raster (nur Opacity: läuft auf der GPU) */
+@keyframes kp-blink {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  45%,
+  55% {
+    opacity: 0.16;
+  }
+}
+.kp-blink {
+  opacity: 0;
+  animation: kp-blink 5s ease-in-out infinite both;
+}
+
+/* Scharfstellen beim Scrollen (FadeIn + RevealOnScroll) */
+[data-fade] {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(8px);
+  transition-property: opacity, transform, filter;
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--fade-delay, 0s);
+}
+[data-fade][data-visible] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* FAQ: natives <details> sanft auf- und zuklappen (wo unterstützt) */
+@supports (interpolate-size: allow-keywords) {
+  .kp-details {
+    interpolate-size: allow-keywords;
+  }
+  .kp-details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+      content-visibility 0.3s allow-discrete;
+  }
+  .kp-details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Sanftes Schweben (Badges im Hero) */
+@keyframes kp-float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.kp-float {
+  animation: kp-float 6s ease-in-out infinite;
+}
+
+/* Blinkender Cursor im Code-Beispiel */
+@keyframes kp-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.kp-caret {
+  animation: kp-caret 1s steps(1) infinite;
+}
+
+/* Umlaufender Lichtrand (Kontaktkarte) */
+@property --kp-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes kp-spin {
+  to {
+    --kp-angle: 360deg;
+  }
+}
+.kp-glow-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(
+        from var(--kp-angle),
+        var(--border) 0 62%,
+        #3d5afe 78%,
+        #8b9cff 86%,
+        var(--border) 100%
+      )
+      border-box;
+  animation: kp-spin 7s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .kp-pixel {
+  .kp-details::details-content {
+    transition: none;
+  }
+  [data-fade] {
+    transform: none;
+    filter: none;
+    transition-duration: 0.3s;
+  }
+  .kp-blink {
+    animation: none;
+    opacity: 0.08;
+  }
+  .kp-pixel,
+  .kp-sharpen,
+  .kp-float,
+  .kp-caret,
+  .kp-glow-border {
     animation: none;
   }
 }

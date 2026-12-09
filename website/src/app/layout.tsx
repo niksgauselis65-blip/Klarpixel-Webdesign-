@@ -4,6 +4,9 @@ import { Geist } from "next/font/google"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { JsonLd } from "@/components/json-ld"
+import { MotionProvider } from "@/components/motion/motion-provider"
+import { RevealOnScroll } from "@/components/motion/reveal-on-scroll"
+import { ScrollProgress } from "@/components/scroll-progress"
 import { siteConfig } from "@/config/site"
 import "./globals.css"
 
@@ -42,18 +45,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="de" className={`${fontBody.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <a
-          href="#inhalt"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:shadow"
-        >
-          Zum Inhalt springen
-        </a>
-        <JsonLd />
-        <SiteHeader />
-        <main id="inhalt" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        <noscript>
+          {/* Ohne JavaScript: animierte Inhalte sofort zeigen. */}
+          <style>{`[data-fade]{opacity:1!important;transform:none!important;filter:none!important}`}</style>
+        </noscript>
+        <MotionProvider>
+          <ScrollProgress />
+          <a
+            href="#inhalt"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:shadow"
+          >
+            Zum Inhalt springen
+          </a>
+          <JsonLd />
+          <SiteHeader />
+          <main id="inhalt" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+          <RevealOnScroll />
+        </MotionProvider>
       </body>
     </html>
   )

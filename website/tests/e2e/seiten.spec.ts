@@ -58,13 +58,18 @@ test("Navigation führt zum Kontaktbereich", async ({ page, isMobile }) => {
   ).toBeInViewport()
 })
 
-test("Seite hat keinen horizontalen Scrollbalken", async ({ page }) => {
-  await page.goto("/")
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth > window.innerWidth
-  )
-  expect(overflow).toBe(false)
-})
+for (const path of ["/", "/impressum", "/datenschutz"]) {
+  test(`${path} hat keinen horizontalen Scrollbalken`, async ({ page }) => {
+    await page.goto(path)
+    // Gegen die echte Bildschirmbreite prüfen: Mobile Browser vergrößern
+    // innerWidth bei überlaufendem Inhalt, der Vergleich damit wäre wertlos.
+    const { width } = page.viewportSize()!
+    const scrollWidth = await page.evaluate(
+      () => document.documentElement.scrollWidth
+    )
+    expect(scrollWidth).toBeLessThanOrEqual(width)
+  })
+}
 
 test("Unbekannte Seite liefert 404", async ({ page }) => {
   const response = await page.goto("/gibt-es-nicht")

@@ -1,0 +1,85 @@
+import { expect, test } from "@playwright/test"
+
+test("FAQ lässt sich öffnen und schließen", async ({ page }) => {
+  await page.goto("/#faq")
+  const item = page.locator("details", { hasText: "Was kostet eine Website?" })
+  const question = item.locator("summary")
+  const answer = page.getByText("Nach einem kostenlosen Erstgespräch")
+
+  await question.click()
+  await expect(answer).toBeVisible()
+  await expect(item).toHaveAttribute("open", "")
+
+  await question.click()
+  await expect(answer).toBeHidden()
+})
+
+test("FAQ: immer nur eine Antwort offen, auch per Tastatur", async ({
+  page,
+}) => {
+  await page.goto("/#faq")
+  const first = page.locator("details", { hasText: "Was kostet eine Website?" })
+  const second = page.locator("details", {
+    hasText: "Wie lange dauert es bis zur fertigen Website?",
+  })
+
+  await first.locator("summary").focus()
+  await page.keyboard.press("Enter")
+  await expect(first).toHaveAttribute("open", "")
+
+  await second.locator("summary").focus()
+  await page.keyboard.press("Space")
+  await expect(second).toHaveAttribute("open", "")
+  await expect(first).not.toHaveAttribute("open")
+})
+
+test("Hauptnavigation markiert den sichtbaren Abschnitt", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Die Desktop-Navigation ist mobil ausgeblendet")
+  await page.goto("/#ablauf")
+  const nav = page.getByRole("navigation", { name: "Hauptnavigation" })
+  await expect(nav.getByRole("link", { name: "Ablauf" })).toHaveAttribute(
+    "aria-current",
+    "true"
+  )
+  await expect(nav.getByRole("link", { name: "FAQ" })).not.toHaveAttribute(
+    "aria-current"
+  )
+})
+
+test("Bei „Bewegung reduzieren“ ist alles sofort scharf und vollständig", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/")
+  await expect(page.getByText("Schärfe", { exact: true })).toBeVisible()
+  // Schärfe-Anzeige steht ohne Scrollen auf 100 %
+  await expect(
+    page.getByText("Schärfe", { exact: true }).locator("..")
+  ).toContainText("100")
+  // Lighthouse-Ringe zeigen den Endwert
+  await page.locator("text=Messbar schnell").scrollIntoViewIfNeeded()
+  await expect(page.getByText("100 von 100 Punkten").first()).toBeAttached()
+})
+
+test.describe("ohne JavaScript", () => {
+  test.use({ javaScriptEnabled: false })
+
+  test("alle Abschnitte sind sichtbar", async ({ page }) => {
+    await page.goto("/")
+    for (const name of [
+      "Alles für Ihre Website aus einer Hand",
+      "In vier klaren Schritten online",
+      "Häufige Fragen",
+    ]) {
+      const heading = page.getByRole("heading", { name })
+      await heading.scrollIntoViewIfNeeded()
+      const opacity = await heading.evaluate(
+        (el) => getComputedStyle(el.closest("[data-fade]") ?? el).opacity
+      )
+      expect(opacity).toBe("1")
+    }
+  })
+})

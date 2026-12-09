@@ -1,28 +1,41 @@
-import { z } from "zod"
+import * as z from "zod/mini"
 
-/** Ein Schema für Client (React Hook Form) und Server (Server Action). */
+/**
+ * Ein Schema für Client (React Hook Form) und Server (Server Action).
+ * `zod/mini` ist die baumschüttelbare Variante von Zod mit identischer
+ * Prüflogik: Im Browser landet nur, was das Formular wirklich braucht.
+ */
 export const contactSchema = z.object({
   name: z
     .string()
-    .trim()
-    .min(2, { error: "Bitte geben Sie Ihren Namen ein." })
-    .max(100, { error: "Der Name ist zu lang." }),
+    .check(
+      z.trim(),
+      z.minLength(2, { error: "Bitte geben Sie Ihren Namen ein." }),
+      z.maxLength(100, { error: "Der Name ist zu lang." })
+    ),
   email: z.email({ error: "Bitte geben Sie eine gültige E-Mail-Adresse ein." }),
-  phone: z
-    .string()
-    .trim()
-    .max(40, { error: "Die Telefonnummer ist zu lang." })
-    .optional(),
+  phone: z.optional(
+    z
+      .string()
+      .check(
+        z.trim(),
+        z.maxLength(40, { error: "Die Telefonnummer ist zu lang." })
+      )
+  ),
   message: z
     .string()
-    .trim()
-    .min(10, { error: "Bitte schreiben Sie mindestens 10 Zeichen." })
-    .max(5000, { error: "Die Nachricht ist zu lang." }),
-  consent: z.boolean().refine((value) => value, {
-    error: "Bitte stimmen Sie der Verarbeitung Ihrer Daten zu.",
-  }),
+    .check(
+      z.trim(),
+      z.minLength(10, { error: "Bitte schreiben Sie mindestens 10 Zeichen." }),
+      z.maxLength(5000, { error: "Die Nachricht ist zu lang." })
+    ),
+  consent: z.boolean().check(
+    z.refine((value) => value, {
+      error: "Bitte stimmen Sie der Verarbeitung Ihrer Daten zu.",
+    })
+  ),
   /** Honeypot gegen Spam-Bots: wird serverseitig geprüft und muss leer sein. */
-  website: z.string().optional(),
+  website: z.optional(z.string()),
 })
 
 export type ContactInput = z.input<typeof contactSchema>

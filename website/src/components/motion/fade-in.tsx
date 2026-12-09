@@ -1,33 +1,32 @@
-"use client"
-
-import { MotionConfig, motion } from "motion/react"
-
 /**
- * Dezentes Einblenden beim Scrollen. Nur für Inhalte unterhalb des ersten
- * Bildschirms verwenden, nie für das größte sichtbare Element (LCP).
- * `reducedMotion="user"`: Bei „Bewegung reduzieren“ im Betriebssystem
- * entfällt die Verschiebung, es bleibt nur ein kurzes Einblenden.
+ * Inhalt wird beim Scrollen „scharf gestellt“: Einblenden mit Unschärfe → klar.
+ * Reines CSS (siehe `[data-fade]` in globals.css); ein einziger Beobachter
+ * (`RevealOnScroll`) setzt `data-visible`, sobald das Element sichtbar wird.
+ * Nur für Inhalte unterhalb des ersten Bildschirms (nicht für den LCP).
+ * Ohne JavaScript macht ein <noscript>-Stil den Inhalt sofort sichtbar.
  */
 export function FadeIn({
   children,
   delay = 0,
   className,
+  as: Tag = "div",
 }: {
   children: React.ReactNode
   delay?: number
   className?: string
+  as?: "div" | "li"
 }) {
   return (
-    <MotionConfig reducedMotion="user">
-      <motion.div
-        className={className}
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.5, delay, ease: "easeOut" }}
-      >
-        {children}
-      </motion.div>
-    </MotionConfig>
+    <Tag
+      data-fade=""
+      className={className}
+      style={
+        delay
+          ? ({ "--fade-delay": `${delay}s` } as React.CSSProperties)
+          : undefined
+      }
+    >
+      {children}
+    </Tag>
   )
 }
