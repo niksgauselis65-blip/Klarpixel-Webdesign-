@@ -20,6 +20,8 @@ export default function ImpressumPage() {
         <section>
           <h2 className="text-xl font-semibold">Angaben gemäß § 5 DDG</h2>
           <p className="mt-2">
+            {legal.owner}
+            <br />
             {name}
             <br />
             {address.street}
@@ -29,14 +31,9 @@ export default function ImpressumPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold">Vertreten durch</h2>
-          <p className="mt-2">{legal.representative}</p>
-        </section>
-
-        <section>
           <h2 className="text-xl font-semibold">Kontakt</h2>
           <p className="mt-2">
-            Telefon: {contact.phoneDisplay}
+            Telefon: <a href={`tel:${contact.phone}`}>{contact.phoneDisplay}</a>
             <br />
             E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
           </p>

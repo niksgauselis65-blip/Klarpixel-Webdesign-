@@ -1,6 +1,7 @@
 /**
  * Zentrale Firmendaten von Klarpixel Webdesign.
  * TODO vor Veröffentlichung: alle mit „PLATZHALTER“ markierten Werte ersetzen.
+ * Diese Daten erscheinen öffentlich (Impressum, Footer, strukturierte Daten).
  */
 export const siteConfig = {
   name: "Klarpixel Webdesign",
@@ -11,18 +12,19 @@ export const siteConfig = {
   locale: "de_DE",
   businessType: "ProfessionalService",
   contact: {
-    email: "hallo@klarpixel.de", // PLATZHALTER
-    phone: "+49 000 0000000", // PLATZHALTER
-    phoneDisplay: "0000 000 0000", // PLATZHALTER
+    email: "kontakt-klarpixel@gmail.com",
+    phone: "+4915237712324",
+    phoneDisplay: "+49 1523 7712324",
   },
   address: {
-    street: "Straße Hausnummer", // PLATZHALTER
-    postalCode: "00000", // PLATZHALTER
-    city: "Ort", // PLATZHALTER
+    street: "Sachsenstraße 12",
+    postalCode: "48268",
+    city: "Greven",
     country: "DE",
   },
   legal: {
-    representative: "Vorname Nachname", // PLATZHALTER
+    /** Inhaber (Einzelunternehmen): voller Name gehört ins Impressum. */
+    owner: "Niks Gauselis",
     register: "Nicht eingetragen", // PLATZHALTER: ggf. Handelsregister
     vatId: "PLATZHALTER", // oder Hinweis auf Kleinunternehmerregelung
   },

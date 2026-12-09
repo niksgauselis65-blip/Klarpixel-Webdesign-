@@ -20,9 +20,9 @@ export default function DatenschutzPage() {
         <section>
           <h2 className="text-xl font-semibold">Verantwortlicher</h2>
           <p className="mt-2">
-            {siteConfig.name}, {siteConfig.address.street},{" "}
-            {siteConfig.address.postalCode} {siteConfig.address.city}, E-Mail:{" "}
-            {siteConfig.contact.email}
+            {siteConfig.legal.owner}, {siteConfig.name},{" "}
+            {siteConfig.address.street}, {siteConfig.address.postalCode}{" "}
+            {siteConfig.address.city}, E-Mail: {siteConfig.contact.email}
           </p>
         </section>
 

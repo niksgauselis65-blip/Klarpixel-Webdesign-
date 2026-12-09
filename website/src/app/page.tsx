@@ -9,6 +9,7 @@ import {
   LifeBuoy,
   Mail,
   Palette,
+  Phone,
   Search,
   ShieldCheck,
   Smartphone,
@@ -445,13 +446,32 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
-            <a
-              href={`mailto:${siteConfig.contact.email}`}
-              className="mt-10 inline-flex items-center gap-2 font-medium underline-offset-4 hover:underline"
-            >
-              <Mail className="size-4 text-primary" aria-hidden="true" />
-              {siteConfig.contact.email}
-            </a>
+            <ul className="mt-10 grid gap-3 font-medium">
+              <li>
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="inline-flex items-center gap-2 break-all underline-offset-4 hover:underline"
+                >
+                  <Mail
+                    className="size-4 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
+                  {siteConfig.contact.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`tel:${siteConfig.contact.phone}`}
+                  className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
+                >
+                  <Phone
+                    className="size-4 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
+                  {siteConfig.contact.phoneDisplay}
+                </a>
+              </li>
+            </ul>
           </div>
           <FadeIn>
             <div className="kp-glow-border rounded-3xl p-6 shadow-[0_40px_80px_-40px_rgb(18_19_26/0.25)] sm:p-9">

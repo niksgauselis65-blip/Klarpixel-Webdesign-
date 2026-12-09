@@ -10,6 +10,7 @@ export function JsonLd() {
     url: siteConfig.url,
     email: siteConfig.contact.email,
     telephone: siteConfig.contact.phone,
+    founder: { "@type": "Person", name: siteConfig.legal.owner },
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.address.street,
