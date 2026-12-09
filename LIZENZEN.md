@@ -3,44 +3,44 @@
 Stand: 09.12.2026. Geprüft anhand der LICENSE-Dateien der Repositories und der Lizenzangaben im npm-Registry.
 **Keine Rechtsberatung.** Im Zweifel juristisch prüfen lassen.
 
-| Bibliothek             | npm-Paket                                  | Version (geprüft) | Lizenz     | Kommerziell nutzbar |
-| ---------------------- | ------------------------------------------ | ----------------- | ---------- | ------------------- |
-| Next.js                | `next`                                     | 16.5.1            | MIT        | Ja                  |
-| TypeScript             | `typescript`                               | 7.0.2             | Apache-2.0 | Ja                  |
-| Tailwind CSS           | `tailwindcss`                              | 4.3.5             | MIT        | Ja                  |
-| shadcn/ui              | `shadcn` (CLI, kopiert Code ins Projekt)   | 4.24.1            | MIT        | Ja                  |
-| Magic UI (Open Source) | – (Code wird ins Projekt kopiert)          | –                 | MIT        | Ja                  |
-| Motion                 | `motion`                                   | 15.0.2            | MIT        | Ja                  |
-| Lucide                 | `lucide-react`                             | 1.89.0            | ISC (+ MIT für von Feather abgeleitete Icons) | Ja |
-| React Hook Form        | `react-hook-form`                          | 7.93.0            | MIT        | Ja                  |
-| Zod                    | `zod`                                      | 4.6.7             | MIT        | Ja                  |
-| Hookform Resolvers     | `@hookform/resolvers`                      | 7.0.13            | MIT        | Ja                  |
-| Playwright             | `@playwright/test`                         | 1.65.2            | Apache-2.0 | Ja (nur Entwicklung) |
-| Lighthouse             | `lighthouse`                               | 13.7.0            | Apache-2.0 | Ja (nur Entwicklung) |
-| Prettier               | `prettier`                                 | 3.10.2            | MIT        | Ja (nur Entwicklung) |
+| Bibliothek             | npm-Paket                                | Version (geprüft) | Lizenz                                        | Kommerziell nutzbar  |
+| ---------------------- | ---------------------------------------- | ----------------- | --------------------------------------------- | -------------------- |
+| Next.js                | `next`                                   | 16.5.1            | MIT                                           | Ja                   |
+| TypeScript             | `typescript`                             | 7.0.2             | Apache-2.0                                    | Ja                   |
+| Tailwind CSS           | `tailwindcss`                            | 4.3.5             | MIT                                           | Ja                   |
+| shadcn/ui              | `shadcn` (CLI, kopiert Code ins Projekt) | 4.24.1            | MIT                                           | Ja                   |
+| Magic UI (Open Source) | – (Code wird ins Projekt kopiert)        | –                 | MIT                                           | Ja                   |
+| Motion                 | `motion`                                 | 15.0.2            | MIT                                           | Ja                   |
+| Lucide                 | `lucide-react`                           | 1.89.0            | ISC (+ MIT für von Feather abgeleitete Icons) | Ja                   |
+| React Hook Form        | `react-hook-form`                        | 7.93.0            | MIT                                           | Ja                   |
+| Zod                    | `zod`                                    | 4.6.7             | MIT                                           | Ja                   |
+| Hookform Resolvers     | `@hookform/resolvers`                    | 7.0.13            | MIT                                           | Ja                   |
+| Playwright             | `@playwright/test`                       | 1.65.2            | Apache-2.0                                    | Ja (nur Entwicklung) |
+| Lighthouse             | `lighthouse`                             | 13.7.0            | Apache-2.0                                    | Ja (nur Entwicklung) |
+| Prettier               | `prettier`                               | 3.10.2            | MIT                                           | Ja (nur Entwicklung) |
 
 Typische Begleitpakete von shadcn/ui, ebenfalls geprüft: `radix-ui` (MIT), `class-variance-authority`
 (Apache-2.0), `clsx` (MIT), `tailwind-merge` (MIT), `tw-animate-css` (MIT), `prettier-plugin-tailwindcss` (MIT).
 
 ## Optionale Erweiterungen
 
-| Bibliothek            | Bezug                           | Version (geprüft) | Lizenz                         | Kommerziell in Kundenprojekten |
-| --------------------- | ------------------------------- | ----------------- | ------------------------------ | ------------------------------ |
-| React Bits            | Code kopieren                   | –                 | **MIT + Commons Clause**       | Ja, mit Einschränkung (s. u.)  |
-| Animate UI            | Code kopieren                   | –                 | **MIT + Commons Clause**       | Ja, mit Einschränkung (s. u.)  |
-| Cult UI               | Code kopieren                   | –                 | MIT                            | Ja                             |
-| Motion Primitives     | Code kopieren                   | –                 | MIT                            | Ja                             |
-| Kokonut UI            | Code kopieren                   | –                 | MIT                            | Ja                             |
-| Origin UI (coss.com)  | Code kopieren                   | –                 | MIT                            | Ja                             |
-| Aceternity UI         | Code kopieren                   | –                 | **Nicht geprüft** (Website hier nicht erreichbar) | Vor Einsatz prüfen |
-| HeroUI                | `@heroui/react`                 | 3.2.9             | Apache-2.0                     | Ja                             |
-| GSAP (inkl. Plugins)  | `gsap`                          | 3.15.1            | **Proprietär**: „Standard no charge license“ | Ja, kostenlos, mit Einschränkung (s. u.) |
-| Lenis                 | `lenis`                         | 1.3.30            | MIT                            | Ja                             |
-| AutoAnimate           | `@formkit/auto-animate`         | 0.11.0            | MIT                            | Ja                             |
-| React Spring          | `@react-spring/web`             | 10.1.2            | MIT                            | Ja                             |
-| three.js              | `three`                         | 0.187.0           | MIT                            | Ja                             |
-| React Three Fiber     | `@react-three/fiber` (+ `drei`) | 9.8.2 / 10.7.9    | MIT                            | Ja                             |
-| tsParticles           | `@tsparticles/react`, `@tsparticles/slim` | 4.6.0   | MIT                            | Ja                             |
+| Bibliothek           | Bezug                                     | Version (geprüft) | Lizenz                                            | Kommerziell in Kundenprojekten           |
+| -------------------- | ----------------------------------------- | ----------------- | ------------------------------------------------- | ---------------------------------------- |
+| React Bits           | Code kopieren                             | –                 | **MIT + Commons Clause**                          | Ja, mit Einschränkung (s. u.)            |
+| Animate UI           | Code kopieren                             | –                 | **MIT + Commons Clause**                          | Ja, mit Einschränkung (s. u.)            |
+| Cult UI              | Code kopieren                             | –                 | MIT                                               | Ja                                       |
+| Motion Primitives    | Code kopieren                             | –                 | MIT                                               | Ja                                       |
+| Kokonut UI           | Code kopieren                             | –                 | MIT                                               | Ja                                       |
+| Origin UI (coss.com) | Code kopieren                             | –                 | MIT                                               | Ja                                       |
+| Aceternity UI        | Code kopieren                             | –                 | **Nicht geprüft** (Website hier nicht erreichbar) | Vor Einsatz prüfen                       |
+| HeroUI               | `@heroui/react`                           | 3.2.9             | Apache-2.0                                        | Ja                                       |
+| GSAP (inkl. Plugins) | `gsap`                                    | 3.15.1            | **Proprietär**: „Standard no charge license“      | Ja, kostenlos, mit Einschränkung (s. u.) |
+| Lenis                | `lenis`                                   | 1.3.30            | MIT                                               | Ja                                       |
+| AutoAnimate          | `@formkit/auto-animate`                   | 0.11.0            | MIT                                               | Ja                                       |
+| React Spring         | `@react-spring/web`                       | 10.1.2            | MIT                                               | Ja                                       |
+| three.js             | `three`                                   | 0.187.0           | MIT                                               | Ja                                       |
+| React Three Fiber    | `@react-three/fiber` (+ `drei`)           | 9.8.2 / 10.7.9    | MIT                                               | Ja                                       |
+| tsParticles          | `@tsparticles/react`, `@tsparticles/slim` | 4.6.0             | MIT                                               | Ja                                       |
 
 ### Einschränkungen im Detail
 

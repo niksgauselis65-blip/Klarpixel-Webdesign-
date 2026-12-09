@@ -14,7 +14,7 @@ Neue Kundenprojekte starten aus der Vorlage in [`vorlage/`](./vorlage/README.md)
 | Visuelle Highlights | Magic UI                                      | **Sparsam**: höchstens 1–2 Effekte pro Seite, nie im Fließtext  |
 | Animationen         | Motion (`motion/react`)                       | Dezent, kurz; `prefers-reduced-motion` respektieren             |
 | Icons               | Lucide (`lucide-react`)                       | Einzelimporte, keine ganzen Icon-Sets                           |
-| Formulare           | React Hook Form + Zod (`@hookform/resolvers`) | Gleiches Zod-Schema auf Client und Server (Server Action)       |
+| Formulare           | React Hook Form + Zod (`@hookform/resolvers`) | Ein Schema (`zod/mini`) für Client und Server (Server Action)   |
 | Tests               | Playwright (`@playwright/test`)               | Mindestens: Startseite, Navigation, Kontaktformular, mobil      |
 | Performance         | Lighthouse                                    | Ziel: ≥ 95 in Performance, Accessibility, Best Practices, SEO   |
 | Formatierung        | Prettier + `prettier-plugin-tailwindcss`      | Vor jedem Commit formatieren                                    |
@@ -68,7 +68,7 @@ Schwere Effekte (3D, Partikel, WebGL-Hintergründe) dürfen die Lighthouse-Ziele
 ## Ablauf vor der Auslieferung
 
 1. `npx prettier --check .`
-2. `npx tsc --noEmit` und `npm run lint`
+2. `npm run typecheck` und `npm run lint`
 3. `npm run build`
 4. `npx playwright test`
 5. Lighthouse gegen den Produktions-Build (`npm run start`), mobil und Desktop
