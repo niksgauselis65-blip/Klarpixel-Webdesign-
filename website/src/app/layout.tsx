@@ -1,0 +1,60 @@
+import type { Metadata, Viewport } from "next"
+import { Geist } from "next/font/google"
+
+import { SiteFooter } from "@/components/site-footer"
+import { SiteHeader } from "@/components/site-header"
+import { JsonLd } from "@/components/json-ld"
+import { siteConfig } from "@/config/site"
+import "./globals.css"
+
+// next/font lädt Schriften beim Build herunter und liefert sie selbst aus
+// (keine Verbindung zu Google beim Besucher, DSGVO-freundlich).
+// Pro Kunde passende Schriften wählen; `--font-display` für Überschriften.
+const fontBody = Geist({
+  variable: "--font-body",
+  subsets: ["latin"],
+  display: "swap",
+})
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: siteConfig.name,
+    template: `%s | ${siteConfig.shortName}`,
+  },
+  description: siteConfig.description,
+  openGraph: {
+    type: "website",
+    locale: siteConfig.locale,
+    siteName: siteConfig.name,
+    title: siteConfig.name,
+    description: siteConfig.description,
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+}
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="de" className={`${fontBody.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
+        <a
+          href="#inhalt"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:shadow"
+        >
+          Zum Inhalt springen
+        </a>
+        <JsonLd />
+        <SiteHeader />
+        <main id="inhalt" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+      </body>
+    </html>
+  )
+}
