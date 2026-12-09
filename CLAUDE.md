@@ -2,20 +2,22 @@
 
 Fester Technologie-Stack für alle Kundenwebseiten. Diese Regeln gelten für jedes neue Projekt.
 
+Neue Kundenprojekte starten aus der Vorlage in [`vorlage/`](./vorlage/README.md).
+
 ## Stack
 
-| Zweck               | Werkzeug                                        | Hinweis                                                    |
-| ------------------- | ----------------------------------------------- | ---------------------------------------------------------- |
-| Framework           | Next.js (App Router) mit TypeScript             | `strict: true`; statisch rendern, wo immer möglich         |
-| Styling             | Tailwind CSS v4                                 | Design-Tokens als CSS-Variablen, keine eigenen CSS-Frameworks |
-| Komponenten         | shadcn/ui                                       | Nur einzelne Komponenten per CLI hinzufügen, die genutzt werden |
-| Visuelle Highlights | Magic UI                                        | **Sparsam**: höchstens 1–2 Effekte pro Seite, nie im Fließtext |
-| Animationen         | Motion (`motion/react`)                         | Dezent, kurz; `prefers-reduced-motion` respektieren        |
-| Icons               | Lucide (`lucide-react`)                         | Einzelimporte, keine ganzen Icon-Sets                       |
-| Formulare           | React Hook Form + Zod (`@hookform/resolvers`)   | Gleiches Zod-Schema auf Client und Server (Server Action)  |
-| Tests               | Playwright (`@playwright/test`)                 | Mindestens: Startseite, Navigation, Kontaktformular, mobil |
-| Performance         | Lighthouse                                      | Ziel: ≥ 95 in Performance, Accessibility, Best Practices, SEO |
-| Formatierung        | Prettier + `prettier-plugin-tailwindcss`        | Vor jedem Commit formatieren                               |
+| Zweck               | Werkzeug                                      | Hinweis                                                         |
+| ------------------- | --------------------------------------------- | --------------------------------------------------------------- |
+| Framework           | Next.js (App Router) mit TypeScript           | `strict: true`; statisch rendern, wo immer möglich              |
+| Styling             | Tailwind CSS v4                               | Design-Tokens als CSS-Variablen, keine eigenen CSS-Frameworks   |
+| Komponenten         | shadcn/ui                                     | Nur einzelne Komponenten per CLI hinzufügen, die genutzt werden |
+| Visuelle Highlights | Magic UI                                      | **Sparsam**: höchstens 1–2 Effekte pro Seite, nie im Fließtext  |
+| Animationen         | Motion (`motion/react`)                       | Dezent, kurz; `prefers-reduced-motion` respektieren             |
+| Icons               | Lucide (`lucide-react`)                       | Einzelimporte, keine ganzen Icon-Sets                           |
+| Formulare           | React Hook Form + Zod (`@hookform/resolvers`) | Gleiches Zod-Schema auf Client und Server (Server Action)       |
+| Tests               | Playwright (`@playwright/test`)               | Mindestens: Startseite, Navigation, Kontaktformular, mobil      |
+| Performance         | Lighthouse                                    | Ziel: ≥ 95 in Performance, Accessibility, Best Practices, SEO   |
+| Formatierung        | Prettier + `prettier-plugin-tailwindcss`      | Vor jedem Commit formatieren                                    |
 
 Referenz-Quellcode der Bibliotheken (nur lesend, nicht ins Projekt kopieren) liegt bei Bedarf unter
 `/home/user/<owner>/<repo>`, z. B. `/home/user/vercel/next.js`.
@@ -28,14 +30,14 @@ Nur einsetzen, wenn das Projekt es wirklich braucht. **Pro Zweck genau eine Bibl
 Kokonut UI, Animate UI, Origin UI, Aceternity UI (free). Einzelne Komponenten übernehmen, an die Kundenmarke
 anpassen und auf Tailwind und shadcn/ui-Tokens umstellen. Lizenzhinweise siehe [LIZENZEN.md](./LIZENZEN.md).
 
-| Bedarf                                       | Bibliothek                         | Regel                                                         |
-| -------------------------------------------- | ---------------------------------- | ------------------------------------------------------------- |
-| Komplexe Scroll-Timelines, Text-Splitting     | GSAP (+ ScrollTrigger, SplitText)  | Nur statt Motion, nicht zusätzlich für denselben Effekt       |
-| Smooth Scrolling                             | Lenis                              | Bei `prefers-reduced-motion` deaktivieren                     |
-| Einfache Listen- und Layout-Übergänge         | AutoAnimate                        | Für kleine Fälle, wo Motion übertrieben wäre                  |
-| Physikbasierte Animationen                   | React Spring                       | Nur wenn Motion nicht ausreicht, nie beide parallel           |
-| Echte 3D-Szenen                              | three.js + React Three Fiber (+ drei) | Per `next/dynamic` mit `ssr: false` nachladen, nie im LCP-Bereich |
-| Partikel-Hintergründe                        | tsParticles (`@tsparticles/slim`)  | Slim-Bundle, nachladen, wenige Partikel, auf Mobilgeräten reduzieren |
+| Bedarf                                    | Bibliothek                            | Regel                                                                |
+| ----------------------------------------- | ------------------------------------- | -------------------------------------------------------------------- |
+| Komplexe Scroll-Timelines, Text-Splitting | GSAP (+ ScrollTrigger, SplitText)     | Nur statt Motion, nicht zusätzlich für denselben Effekt              |
+| Smooth Scrolling                          | Lenis                                 | Bei `prefers-reduced-motion` deaktivieren                            |
+| Einfache Listen- und Layout-Übergänge     | AutoAnimate                           | Für kleine Fälle, wo Motion übertrieben wäre                         |
+| Physikbasierte Animationen                | React Spring                          | Nur wenn Motion nicht ausreicht, nie beide parallel                  |
+| Echte 3D-Szenen                           | three.js + React Three Fiber (+ drei) | Per `next/dynamic` mit `ssr: false` nachladen, nie im LCP-Bereich    |
+| Partikel-Hintergründe                     | tsParticles (`@tsparticles/slim`)     | Slim-Bundle, nachladen, wenige Partikel, auf Mobilgeräten reduzieren |
 
 **HeroUI nicht mit shadcn/ui mischen.** HeroUI ist eine komplette Komponentenbibliothek mit eigenem Theming.
 Nur verwenden, wenn ein Projekt bewusst statt shadcn/ui darauf aufbaut.
