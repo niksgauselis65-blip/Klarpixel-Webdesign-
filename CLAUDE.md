@@ -20,6 +20,28 @@ Fester Technologie-Stack für alle Kundenwebseiten. Diese Regeln gelten für jed
 Referenz-Quellcode der Bibliotheken (nur lesend, nicht ins Projekt kopieren) liegt bei Bedarf unter
 `/home/user/<owner>/<repo>`, z. B. `/home/user/vercel/next.js`.
 
+## Optionale Erweiterungen
+
+Nur einsetzen, wenn das Projekt es wirklich braucht. **Pro Zweck genau eine Bibliothek.** Der Standard-Stack hat Vorrang.
+
+**Komponenten-Quellen (Code wird kopiert, kein npm-Paket):** React Bits, Cult UI, Motion Primitives,
+Kokonut UI, Animate UI, Origin UI, Aceternity UI (free). Einzelne Komponenten übernehmen, an die Kundenmarke
+anpassen und auf Tailwind und shadcn/ui-Tokens umstellen. Lizenzhinweise siehe [LIZENZEN.md](./LIZENZEN.md).
+
+| Bedarf                                       | Bibliothek                         | Regel                                                         |
+| -------------------------------------------- | ---------------------------------- | ------------------------------------------------------------- |
+| Komplexe Scroll-Timelines, Text-Splitting     | GSAP (+ ScrollTrigger, SplitText)  | Nur statt Motion, nicht zusätzlich für denselben Effekt       |
+| Smooth Scrolling                             | Lenis                              | Bei `prefers-reduced-motion` deaktivieren                     |
+| Einfache Listen- und Layout-Übergänge         | AutoAnimate                        | Für kleine Fälle, wo Motion übertrieben wäre                  |
+| Physikbasierte Animationen                   | React Spring                       | Nur wenn Motion nicht ausreicht, nie beide parallel           |
+| Echte 3D-Szenen                              | three.js + React Three Fiber (+ drei) | Per `next/dynamic` mit `ssr: false` nachladen, nie im LCP-Bereich |
+| Partikel-Hintergründe                        | tsParticles (`@tsparticles/slim`)  | Slim-Bundle, nachladen, wenige Partikel, auf Mobilgeräten reduzieren |
+
+**HeroUI nicht mit shadcn/ui mischen.** HeroUI ist eine komplette Komponentenbibliothek mit eigenem Theming.
+Nur verwenden, wenn ein Projekt bewusst statt shadcn/ui darauf aufbaut.
+
+Schwere Effekte (3D, Partikel, WebGL-Hintergründe) dürfen die Lighthouse-Ziele nicht gefährden. Andernfalls weglassen.
+
 ## Abhängigkeiten
 
 - Nur tatsächlich benötigte Pakete installieren. Vor jedem neuen Paket prüfen, ob der Stack es schon abdeckt.
