@@ -1,0 +1,55 @@
+# Klarpixel Webdesign – Projektregeln
+
+Fester Technologie-Stack für alle Kundenwebseiten. Diese Regeln gelten für jedes neue Projekt.
+
+## Stack
+
+| Zweck               | Werkzeug                                        | Hinweis                                                    |
+| ------------------- | ----------------------------------------------- | ---------------------------------------------------------- |
+| Framework           | Next.js (App Router) mit TypeScript             | `strict: true`; statisch rendern, wo immer möglich         |
+| Styling             | Tailwind CSS v4                                 | Design-Tokens als CSS-Variablen, keine eigenen CSS-Frameworks |
+| Komponenten         | shadcn/ui                                       | Nur einzelne Komponenten per CLI hinzufügen, die genutzt werden |
+| Visuelle Highlights | Magic UI                                        | **Sparsam**: höchstens 1–2 Effekte pro Seite, nie im Fließtext |
+| Animationen         | Motion (`motion/react`)                         | Dezent, kurz; `prefers-reduced-motion` respektieren        |
+| Icons               | Lucide (`lucide-react`)                         | Einzelimporte, keine ganzen Icon-Sets                       |
+| Formulare           | React Hook Form + Zod (`@hookform/resolvers`)   | Gleiches Zod-Schema auf Client und Server (Server Action)  |
+| Tests               | Playwright (`@playwright/test`)                 | Mindestens: Startseite, Navigation, Kontaktformular, mobil |
+| Performance         | Lighthouse                                      | Ziel: ≥ 95 in Performance, Accessibility, Best Practices, SEO |
+| Formatierung        | Prettier + `prettier-plugin-tailwindcss`        | Vor jedem Commit formatieren                               |
+
+Referenz-Quellcode der Bibliotheken (nur lesend, nicht ins Projekt kopieren) liegt bei Bedarf unter
+`/home/user/<owner>/<repo>`, z. B. `/home/user/vercel/next.js`.
+
+## Abhängigkeiten
+
+- Nur tatsächlich benötigte Pakete installieren. Vor jedem neuen Paket prüfen, ob der Stack es schon abdeckt.
+- **Keine** Datenbanken, eigenen Backends, CMS, Auth-Lösungen oder State-Management-Bibliotheken,
+  solange der Kunde es nicht ausdrücklich braucht.
+- Kontaktformulare: Next.js Server Action + Versand über einen einfachen E-Mail-Dienst; kein eigenes Backend.
+- Motion und Magic UI nur in Client-Komponenten laden, die sie wirklich verwenden (`"use client"` so tief wie möglich).
+
+## Qualitätsanspruch jeder Kundenwebseite
+
+- **Individuell**: eigenes Design pro Kunde (Farben, Typografie, Layout). Keine unveränderten Vorlagen,
+  shadcn/ui-Komponenten immer an die Marke des Kunden anpassen.
+- **Hochwertig**: saubere Typografie, großzügige Abstände, konsistentes Raster.
+- **Responsiv**: Mobile-first; prüfen bei 375 px, 768 px, 1280 px, 1920 px.
+- **Schnell**: Server Components als Standard, `next/image`, `next/font` (selbst gehostet), kein unnötiges JS.
+- **SEO-optimiert**: `metadata`/`generateMetadata` pro Seite, semantisches HTML, eine `h1` pro Seite,
+  `sitemap.ts`, `robots.ts`, Open-Graph-Bilder, strukturierte Daten (JSON-LD, z. B. `LocalBusiness`).
+- **Barrierefrei**: Kontraste nach WCAG AA, Tastaturbedienung, Alt-Texte, Labels an allen Formularfeldern.
+- **Rechtliches (DE)**: Impressum und Datenschutzerklärung; keine externen Dienste (Fonts, Analytics, Maps)
+  ohne Einwilligung bzw. nur selbst gehostet.
+
+## Ablauf vor der Auslieferung
+
+1. `npx prettier --check .`
+2. `npx tsc --noEmit` und `npm run lint`
+3. `npm run build`
+4. `npx playwright test`
+5. Lighthouse gegen den Produktions-Build (`npm run start`), mobil und Desktop
+
+## Lizenzen
+
+Übersicht und Pflichten siehe [LIZENZEN.md](./LIZENZEN.md). Neue Abhängigkeiten vor dem Einsatz auf
+ihre Lizenz prüfen und dort eintragen.
