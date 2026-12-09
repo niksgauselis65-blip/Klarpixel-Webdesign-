@@ -8,7 +8,7 @@
 export const lighthouse = {
   measured: "Dezember 2026",
   mobile: {
-    performance: 97,
+    performance: 99,
     accessibility: 100,
     bestPractices: 100,
     seo: 100,

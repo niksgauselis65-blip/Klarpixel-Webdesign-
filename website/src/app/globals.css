@@ -177,22 +177,6 @@
   animation: kp-sharpen 1.4s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-/* Aufleuchtende Pixel im Hero-Raster (nur Opacity: läuft auf der GPU) */
-@keyframes kp-blink {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  45%,
-  55% {
-    opacity: 0.16;
-  }
-}
-.kp-blink {
-  opacity: 0;
-  animation: kp-blink 5s ease-in-out infinite both;
-}
-
 /* Scharfstellen beim Scrollen (FadeIn + RevealOnScroll) */
 [data-fade] {
   opacity: 0;
@@ -224,16 +208,6 @@
   .kp-details[open]::details-content {
     block-size: auto;
   }
-}
-
-/* Sanftes Schweben (Badges im Hero) */
-@keyframes kp-float {
-  50% {
-    transform: translateY(-10px);
-  }
-}
-.kp-float {
-  animation: kp-float 6s ease-in-out infinite;
 }
 
 /* Blinkender Cursor im Code-Beispiel */
@@ -281,13 +255,8 @@
     filter: none;
     transition-duration: 0.3s;
   }
-  .kp-blink {
-    animation: none;
-    opacity: 0.08;
-  }
   .kp-pixel,
   .kp-sharpen,
-  .kp-float,
   .kp-caret,
   .kp-glow-border {
     animation: none;

@@ -7,7 +7,7 @@ Die npm-Abhängigkeiten bringen ihre Lizenzen in `node_modules` selbst mit.
 
 MIT License, Copyright (c) 2023 shadcn
 
-## Magic UI — `src/components/magicui/grid-pattern.tsx`, `marquee.tsx`
+## Magic UI — `src/components/magicui/marquee.tsx`
 
 MIT License, Copyright (c) Magic UI
 

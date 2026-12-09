@@ -13,13 +13,11 @@ import {
   Search,
   ShieldCheck,
   Smartphone,
-  Sparkles,
 } from "lucide-react"
 
 import { ContactForm } from "@/components/contact-form"
+import { FokusRaster } from "@/components/fokus-raster"
 import { FocusShowcase } from "@/components/home/focus-showcase"
-import { HeroBackground } from "@/components/home/hero-background"
-import { HeroVisual } from "@/components/home/hero-visual"
 import { LighthouseScores } from "@/components/home/lighthouse-scores"
 import { ProcessTimeline } from "@/components/home/process-timeline"
 import {
@@ -179,36 +177,23 @@ export default function HomePage() {
       />
 
       {/* ---------- Hero ---------- */}
-      {/* Liegt hinter dem (anfangs transparenten) Header. Text nicht per JS
-          animieren, damit der LCP sofort steht. */}
-      <section className="relative -mt-16 overflow-hidden pt-16">
-        <HeroBackground />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 pt-16 pb-20 sm:px-6 md:grid-cols-[1.25fr_1fr] md:pt-24 md:pb-28 lg:gap-20">
+      {/* Liegt hinter dem (anfangs transparenten) Header. Bewusst ruhig:
+          weißer Grund, eine Schriftfarbe, die Bildmarke als einziges Motiv.
+          Text nicht per JS animieren, damit der LCP sofort steht. */}
+      <section className="-mt-16 pt-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pt-14 pb-16 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:pt-24 md:pb-28 lg:gap-24">
           <div>
-            <p className="inline-flex items-center gap-2.5 rounded-full border bg-background/80 py-1 pr-3.5 pl-1.5 text-sm text-muted-foreground shadow-sm backdrop-blur">
-              <span className="relative flex size-5 items-center justify-center rounded-full bg-accent">
-                <span className="absolute size-2 animate-ping rounded-[3px] bg-primary/60 motion-reduce:hidden" />
-                <span className="relative size-2 rounded-[3px] bg-primary" />
-              </span>
-              Webdesign &amp; Entwicklung
-            </p>
-            <h1 className="mt-7 text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-6xl lg:text-7xl">
-              Websites, die{" "}
-              <span className="kp-sharpen relative text-primary">
-                klar
-                <span
-                  aria-hidden="true"
-                  className="absolute -bottom-1 left-0 h-[0.12em] w-full rounded-full bg-primary/25"
-                />
-              </span>{" "}
-              wirken und schnell laden.
+            <h1 className="text-[2.75rem] leading-[1.03] font-semibold tracking-[-0.04em] sm:text-6xl md:text-[3.25rem] lg:text-7xl">
+              Websites, die <span className="kp-sharpen">klar</span> wirken und
+              schnell laden.
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Klarpixel gestaltet und entwickelt individuelle Websites für
-              kleine und mittlere Unternehmen. Ohne Baukasten, mobil optimiert
-              und so gebaut, dass Google sie versteht.
+              Klarpixel ist ein Webdesign-Studio aus Greven im Münsterland. Wir
+              gestalten und entwickeln individuelle Websites für kleine und
+              mittlere Unternehmen: ohne Baukasten, mobil optimiert und so
+              gebaut, dass Google sie versteht.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
               <Button asChild size="lg" className="group h-12 px-6 text-base">
                 <Link href="#kontakt">
                   Projekt anfragen
@@ -218,29 +203,15 @@ export default function HomePage() {
                   />
                 </Link>
               </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="h-12 bg-background/80 px-6 text-base backdrop-blur"
+              <Link
+                href="#leistungen"
+                className="rounded-sm text-base font-medium underline decoration-ink/25 decoration-2 underline-offset-[6px] transition-colors hover:decoration-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
               >
-                <Link href="#leistungen">Leistungen ansehen</Link>
-              </Button>
+                Leistungen ansehen
+              </Link>
             </div>
-            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-              {[
-                { icon: Sparkles, text: "Individuelles Design" },
-                { icon: Smartphone, text: "Mobil optimiert" },
-                { icon: ShieldCheck, text: "DSGVO-freundlich" },
-              ].map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-center gap-2">
-                  <Icon className="size-4 text-primary" aria-hidden="true" />
-                  {text}
-                </li>
-              ))}
-            </ul>
           </div>
-          <HeroVisual />
+          <FokusRaster className="hidden w-full max-w-[26rem] justify-self-end md:grid" />
         </div>
       </section>
 
