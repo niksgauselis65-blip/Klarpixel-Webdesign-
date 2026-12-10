@@ -4,7 +4,9 @@ import { cn } from "@/lib/utils"
 
 /* Beispiel-Website eines Handwerksbetriebs im Browserfenster: das, was wir
    liefern. Eigene Farben zeigen, dass jede Kundenseite ihr eigenes Design
-   bekommt. Rein dekorativ, daher für Screenreader ausgeblendet. */
+   bekommt. Die Nummern verweisen auf „Aus Unschärfe wird Klarheit“ darunter,
+   wo dieselben Punkte als Text stehen. Daher hier für Screenreader
+   ausgeblendet. */
 
 const SITE = {
   brand: "#2f5d50",
@@ -74,7 +76,8 @@ export function SampleSite({ className }: { className?: string }) {
         </div>
 
         <div className="grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-12 px-8 pt-12 pb-14">
-          <div>
+          <div className="relative">
+            <Mark n={1} className="top-2.5 -left-7" />
             <p className="text-[2.5rem] leading-[1.08] font-medium tracking-[-0.03em]">
               Ihr neues Bad, geplant und gebaut aus einer Hand
             </p>
@@ -87,26 +90,29 @@ export function SampleSite({ className }: { className?: string }) {
             </p>
             <div className="mt-8 flex gap-3 text-sm font-medium">
               <span
-                className="flex h-11 items-center gap-2 rounded-lg px-5 text-white"
+                className="relative flex h-11 items-center gap-2 rounded-lg px-5 text-white"
                 style={{ backgroundColor: SITE.brand }}
               >
                 Beratung anfragen
                 <ArrowRight className="size-4" strokeWidth={1.5} />
+                <Mark n={2} className="-top-3 -right-3" />
               </span>
               <span
-                className="flex h-11 items-center rounded-lg border px-5"
+                className="relative flex h-11 items-center rounded-lg border px-5"
                 style={{ borderColor: SITE.line }}
               >
                 Anrufen
+                <Mark n={4} className="-top-3 -right-3" />
               </span>
             </div>
           </div>
 
           {/* Anfrage, die gerade abgeschickt wird */}
           <div
-            className="rounded-2xl border bg-white p-6"
+            className="relative rounded-2xl border bg-white p-6"
             style={{ borderColor: SITE.line }}
           >
+            <Mark n={3} className="-top-3 -left-3" />
             <p className="text-sm font-medium">Anfrage</p>
             <dl className="mt-4 grid gap-3 text-sm">
               {fields.map(([label, value]) => (
@@ -133,5 +139,19 @@ export function SampleSite({ className }: { className?: string }) {
         </div>
       </div>
     </div>
+  )
+}
+
+/** Nummer im Fenster, verweist auf denselben Punkt im Text darunter. */
+function Mark({ n, className }: { n: number; className?: string }) {
+  return (
+    <span
+      className={cn(
+        "absolute z-10 flex size-6 items-center justify-center rounded-[6px] bg-primary font-mono text-xs text-white ring-4 ring-[#f6f4ef]",
+        className
+      )}
+    >
+      {n}
+    </span>
   )
 }

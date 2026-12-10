@@ -16,15 +16,14 @@ import {
 } from "lucide-react"
 
 import { ContactForm } from "@/components/contact-form"
-import { FocusShowcase } from "@/components/home/focus-showcase"
 import { HeroScene } from "@/components/home/hero-scene"
 import { LighthouseScores } from "@/components/home/lighthouse-scores"
 import { ProcessTimeline } from "@/components/home/process-timeline"
 import { SampleSite } from "@/components/home/sample-site"
 import {
   CareIllustration,
-  CodeIllustration,
   DesignIllustration,
+  MobileIllustration,
   SeoIllustration,
 } from "@/components/home/service-illustrations"
 import { FadeIn } from "@/components/motion/fade-in"
@@ -47,6 +46,27 @@ const facts = [
   "Persönlich in Greven",
 ]
 
+// Was eine klare Website ausmacht. Die Nummern stehen auch an den passenden
+// Stellen der Beispiel-Website im Browserfenster.
+const principles = [
+  {
+    title: "Sagt sofort, was Sie tun und wo",
+    text: "Leistung und Ort stehen ganz oben, in den Worten, mit denen Ihre Kunden suchen. Wer auf der Seite landet, weiß sofort, ob er richtig ist.",
+  },
+  {
+    title: "Ein klarer nächster Schritt",
+    text: "Jede Seite führt zu einer Handlung: Ihre Kunden fragen an. Keine fünf Buttons, die um Aufmerksamkeit kämpfen.",
+  },
+  {
+    title: "Anfrage in einer Minute",
+    text: "Ein kurzes Formular mit genau den Angaben, die Sie für den Rückruf brauchen. Die Anfrage kommt direkt in Ihrem Postfach an.",
+  },
+  {
+    title: "Anruf mit einem Fingertipp",
+    text: "Auf dem Handy ist Ihre Nummer direkt anwählbar. Viele Kunden suchen unterwegs und rufen lieber an, als zu schreiben.",
+  },
+]
+
 const services = [
   {
     icon: Palette,
@@ -59,7 +79,7 @@ const services = [
     icon: Code2,
     title: "Entwicklung",
     text: "Moderne, saubere Technik ohne Baukasten-Ballast. Ihre Website lädt schnell und läuft stabil.",
-    illustration: <CodeIllustration />,
+    illustration: <MobileIllustration />,
     className: "md:col-span-2",
   },
   {
@@ -242,18 +262,30 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* ---------- Showcase: Aus Unschärfe wird Klarheit ---------- */}
-      <section className="overflow-hidden">
-        <div className="mx-auto max-w-6xl px-4 pt-24 pb-24 sm:px-6 md:pt-32">
-          <SectionHeading
-            title="Aus Unschärfe wird Klarheit"
-            text="Viele Websites wirken überladen und unklar. Wir bringen Ihr Angebot auf den Punkt: aufgeräumt, schnell und so gestaltet, dass Besucher zu Kunden werden."
-            className="mx-auto text-center"
-          />
-          <div className="mt-16">
-            <FocusShowcase />
-          </div>
-        </div>
+      {/* ---------- Aus Unschärfe wird Klarheit ---------- */}
+      <section className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 md:py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-20">
+        <SectionHeading
+          title="Aus Unschärfe wird Klarheit"
+          text="Viele Websites sagen zu viel auf einmal. Wir räumen auf, bis klar ist, was Sie anbieten und wie man Sie erreicht. Darauf achten wir bei jeder Seite."
+        />
+        <FadeIn>
+          <ol className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+            {principles.map((p, i) => (
+              <li key={p.title}>
+                <span
+                  aria-hidden="true"
+                  className="flex size-6 items-center justify-center rounded-[6px] bg-primary font-mono text-xs text-white"
+                >
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 text-lg font-medium">{p.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">
+                  {p.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </FadeIn>
       </section>
 
       {/* ---------- Leistungen ---------- */}

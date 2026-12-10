@@ -206,16 +206,6 @@
   }
 }
 
-/* Blinkender Cursor im Code-Beispiel */
-@keyframes kp-caret {
-  50% {
-    opacity: 0;
-  }
-}
-.kp-caret {
-  animation: kp-caret 1s steps(1) infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .kp-details::details-content {
     transition: none;
@@ -226,8 +216,7 @@
     transition-duration: 0.3s;
   }
   .kp-arrive,
-  .kp-appear,
-  .kp-caret {
+  .kp-appear {
     animation: none;
   }
 }

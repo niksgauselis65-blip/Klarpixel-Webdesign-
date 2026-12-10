@@ -49,16 +49,18 @@ test("Hauptnavigation markiert den sichtbaren Abschnitt", async ({
   )
 })
 
-test("Bei „Bewegung reduzieren“ ist alles sofort scharf und vollständig", async ({
+test("Bei „Bewegung reduzieren“ ist alles sofort sichtbar und vollständig", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
-  await expect(page.getByText("Schärfe", { exact: true })).toBeVisible()
-  // Schärfe-Anzeige steht ohne Scrollen auf 100 %
-  await expect(
-    page.getByText("Schärfe", { exact: true }).locator("..")
-  ).toContainText("100")
+  // Notizen im Hero stehen ohne Einblenden da
+  const note = page.getByText("Neue Anfrage", { exact: true })
+  await expect(note).toBeVisible()
+  const opacity = await note.evaluate(
+    (el) => getComputedStyle(el.closest(".kp-arrive") ?? el).opacity
+  )
+  expect(opacity).toBe("1")
   // Lighthouse-Ringe zeigen den Endwert
   await page.locator("text=Messbar schnell").scrollIntoViewIfNeeded()
   await expect(page.getByText("100 von 100 Punkten").first()).toBeAttached()
@@ -70,6 +72,7 @@ test.describe("ohne JavaScript", () => {
   test("alle Abschnitte sind sichtbar", async ({ page }) => {
     await page.goto("/")
     for (const name of [
+      "Aus Unschärfe wird Klarheit",
       "Was wir für Sie übernehmen",
       "In vier klaren Schritten online",
       "Häufige Fragen",

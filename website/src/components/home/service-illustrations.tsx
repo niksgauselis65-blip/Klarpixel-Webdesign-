@@ -74,44 +74,41 @@ export function DesignIllustration() {
   )
 }
 
-export function CodeIllustration() {
-  const lines: React.ReactNode[] = [
-    <>
-      <span className="text-[#c792ea]">const</span>{" "}
-      <span className="text-[#82aaff]">website</span> = {"{"}
-    </>,
-    <>
-      {"  "}
-      <span className="text-[#addb67]">design</span>:{" "}
-      <span className="text-[#c3e88d]">&quot;individuell&quot;</span>,
-    </>,
-    <>
-      {"  "}
-      <span className="text-[#addb67]">mobil</span>:{" "}
-      <span className="text-[#f78c6c]">true</span>,
-    </>,
-    <>
-      {"  "}
-      <span className="text-[#addb67]">seo</span>:{" "}
-      <span className="text-[#c3e88d]">&quot;sauber&quot;</span>,
-    </>,
-    <>
-      {"}"}
-      <span className="kp-caret ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 bg-[#8b9cff]" />
-    </>,
-  ]
+/* Die Beispielseite aus dem Hero, so wie sie auf dem Handy aussieht. Das
+   Handy ragt vom unteren Rand ins Bild, wie das Browserfenster im Hero. */
+export function MobileIllustration() {
   return (
-    <Stage className="overflow-hidden rounded-2xl bg-ink p-5 font-mono text-[12px] leading-6 text-white/85 sm:text-[13px]">
-      <div className="mb-3 flex gap-1.5">
-        <span className="size-2 rounded-full bg-white/20" />
-        <span className="size-2 rounded-full bg-white/20" />
-        <span className="size-2 rounded-full bg-white/20" />
-      </div>
-      {lines.map((line, i) => (
-        <m.div key={i} variants={item} className="whitespace-pre">
-          {line}
-        </m.div>
-      ))}
+    <Stage className="relative h-56 overflow-hidden rounded-2xl border bg-muted/60">
+      <m.div
+        variants={item}
+        className="absolute inset-x-0 -bottom-20 mx-auto w-44 rounded-[26px] border-[5px] border-ink bg-[#f6f4ef] px-3.5 pt-4 pb-10 text-[#1d2420]"
+      >
+        <div className="flex items-center justify-between text-[11px] font-medium">
+          <span className="flex items-center gap-1.5">
+            <span className="size-3.5 rounded-[4px] bg-[#2f5d50]" />
+            Ihre Firma
+          </span>
+          <span className="grid gap-[3px]">
+            <span className="h-px w-3.5 bg-current" />
+            <span className="h-px w-3.5 bg-current" />
+          </span>
+        </div>
+        <p className="mt-5 text-[15px] leading-[1.15] font-medium tracking-[-0.02em]">
+          Ihr neues Bad, geplant und gebaut aus einer Hand
+        </p>
+        <span className="mt-4 flex h-8 items-center justify-center rounded-md bg-[#2f5d50] text-[11px] font-medium text-white">
+          Beratung anfragen
+        </span>
+        <span className="mt-2 flex h-8 items-center justify-center rounded-md border border-[#1d2420]/10 text-[11px] font-medium">
+          Anrufen
+        </span>
+      </m.div>
+      <m.span
+        variants={item}
+        className="absolute inset-x-0 top-5 mx-auto flex h-6 w-fit items-center rounded-[5px] bg-ink px-2 font-mono text-[11px] text-white"
+      >
+        Mobil zuerst gebaut
+      </m.span>
     </Stage>
   )
 }
