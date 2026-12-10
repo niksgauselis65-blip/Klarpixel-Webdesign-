@@ -17,9 +17,10 @@ import {
 
 import { ContactForm } from "@/components/contact-form"
 import { FocusShowcase } from "@/components/home/focus-showcase"
-import { HeroPhone } from "@/components/home/hero-phone"
+import { HeroScene } from "@/components/home/hero-scene"
 import { LighthouseScores } from "@/components/home/lighthouse-scores"
 import { ProcessTimeline } from "@/components/home/process-timeline"
+import { SampleSite } from "@/components/home/sample-site"
 import {
   CareIllustration,
   CodeIllustration,
@@ -27,7 +28,6 @@ import {
   SeoIllustration,
 } from "@/components/home/service-illustrations"
 import { FadeIn } from "@/components/motion/fade-in"
-import { Button } from "@/components/ui/button"
 import { lighthouse } from "@/config/lighthouse"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
@@ -171,42 +171,57 @@ export default function HomePage() {
       />
 
       {/* ---------- Hero ---------- */}
-      {/* Liegt hinter dem (anfangs transparenten) Header. Bewusst ruhig:
-          weißer Grund, eine Schriftfarbe, als einziges Motiv eine
-          Beispiel-Website mit eingehender Anfrage. Text nicht animieren,
-          damit der LCP sofort steht. */}
-      <section className="-mt-16 pt-16">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pt-14 pb-16 sm:px-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:pt-20 md:pb-24 lg:gap-24">
-          <div>
-            <h1 className="text-[2.75rem] leading-[1.04] font-medium tracking-[-0.03em] sm:text-6xl md:text-[3.25rem] lg:text-7xl">
+      {/* Abendszene aus Pixeln (Motiv), Text links auf ruhigem Himmel, die
+          Beispiel-Website ragt von unten ins Bild. Liegt hinter dem Header,
+          der über diesem Bereich hell wird (data-header-dark). Text nicht
+          animieren, damit der LCP sofort steht. */}
+      <section
+        data-header-dark
+        className="relative -mt-16 overflow-hidden bg-night pt-16 text-night-foreground"
+      >
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="relative z-10 pt-14 pb-8 sm:pt-20 lg:max-w-[34rem] lg:pt-24 lg:pb-16">
+            <h1 className="text-[2.75rem] leading-[1.04] font-medium tracking-[-0.03em] sm:text-6xl lg:text-7xl">
               Webdesign aus Greven, das Kunden bringt
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+            <p className="mt-6 max-w-[32rem] text-lg leading-relaxed text-night-muted sm:text-xl">
               Wir gestalten und entwickeln individuelle Websites für kleine und
               mittlere Unternehmen im Münsterland: ohne Baukasten, mobil
               optimiert und so gebaut, dass Google sie versteht.
             </p>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-              <Button asChild size="lg" className="group h-12 px-6 text-base">
-                <Link href="#kontakt">
-                  Projekt anfragen
-                  <ArrowRight
-                    className="transition-transform group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </Button>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <Link
+                href="#kontakt"
+                className="group inline-flex h-12 items-center gap-2 rounded-lg bg-night-foreground px-6 text-base font-medium text-night transition-colors hover:bg-white focus-visible:ring-[3px] focus-visible:ring-white/40 focus-visible:outline-none active:scale-[0.98]"
+              >
+                Projekt anfragen
+                <ArrowRight
+                  className="size-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
               <Link
                 href="#leistungen"
-                className="rounded-sm text-base font-medium underline decoration-ink/25 decoration-2 underline-offset-[6px] transition-colors hover:decoration-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="inline-flex h-12 items-center rounded-lg border border-white/10 bg-night-raised px-6 text-base font-medium transition-colors hover:bg-[#232836] focus-visible:ring-[3px] focus-visible:ring-white/40 focus-visible:outline-none active:scale-[0.98]"
               >
                 Leistungen ansehen
               </Link>
             </div>
           </div>
-          <HeroPhone className="md:mr-0" />
+          <HeroScene className="-mx-4 sm:-mx-6 lg:absolute lg:top-6 lg:right-0 lg:mx-0 lg:w-[clamp(34rem,50vw,44rem)]" />
         </div>
       </section>
+      {/* Beispiel-Website: obere Hälfte noch auf dem Abendhimmel */}
+      <div className="relative hidden pb-20 lg:block">
+        <div
+          aria-hidden="true"
+          data-header-dark
+          className="absolute inset-x-0 top-0 h-40 bg-night"
+        />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <SampleSite />
+        </div>
+      </div>
 
       {/* ---------- Auf einen Blick ---------- */}
       <section aria-label="Auf einen Blick" className="border-y">

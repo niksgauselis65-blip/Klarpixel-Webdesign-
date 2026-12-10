@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Geist } from "next/font/google"
+import { Geist, Geist_Mono } from "next/font/google"
 
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
@@ -17,6 +17,14 @@ const fontBody = Geist({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
+})
+// Nur für kleine Notizen im Hero, daher nicht vorgeladen.
+const fontMono = Geist_Mono({
+  variable: "--font-code",
+  subsets: ["latin"],
+  weight: "500",
+  display: "swap",
+  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -43,7 +51,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de" className={`${fontBody.variable} h-full antialiased`}>
+    <html
+      lang="de"
+      className={`${fontBody.variable} ${fontMono.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col">
         <noscript>
           {/* Ohne JavaScript: animierte Inhalte sofort zeigen. */}

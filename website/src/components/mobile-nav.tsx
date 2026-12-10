@@ -15,8 +15,9 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { siteConfig } from "@/config/site"
+import { cn } from "@/lib/utils"
 
-export function MobileNav() {
+export function MobileNav({ onDark = false }: { onDark?: boolean }) {
   const [open, setOpen] = useState(false)
   const [target, setTarget] = useState<string | null>(null)
   const router = useRouter()
@@ -27,7 +28,10 @@ export function MobileNav() {
         <Button
           variant="ghost"
           size="icon"
-          className="md:hidden"
+          className={cn(
+            "md:hidden",
+            onDark && "text-night-foreground hover:bg-white/10 hover:text-white"
+          )}
           aria-label="Menü öffnen"
         >
           <Menu aria-hidden="true" />

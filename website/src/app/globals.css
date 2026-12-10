@@ -5,6 +5,7 @@
 
 @theme inline {
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, SFMono-Regular, monospace;
   --font-heading:
     var(--font-display), var(--font-body), ui-sans-serif, sans-serif;
   --radius-sm: calc(var(--radius) * 0.6);
@@ -33,6 +34,10 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ink: var(--ink);
+  --color-night: var(--night);
+  --color-night-raised: var(--night-raised);
+  --color-night-foreground: var(--night-foreground);
+  --color-night-muted: var(--night-muted);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -70,6 +75,11 @@
   --input: #dcdde3;
   --ring: #3d5afe;
   --ink: #12131a;
+  /* Dunkler Hero: Abendhimmel, gleiche Tinte, leicht ins Blau */
+  --night: #0b0d14;
+  --night-raised: #1a1e28;
+  --night-foreground: #eef0f5;
+  --night-muted: #a3a9b8;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -154,6 +164,15 @@
   animation: kp-arrive 0.45s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes kp-appear {
+  from {
+    opacity: 0;
+  }
+}
+.kp-appear {
+  animation: kp-appear 0.45s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Scharfstellen beim Scrollen (FadeIn + RevealOnScroll) */
 [data-fade] {
   opacity: 0;
@@ -207,6 +226,7 @@
     transition-duration: 0.3s;
   }
   .kp-arrive,
+  .kp-appear,
   .kp-caret {
     animation: none;
   }

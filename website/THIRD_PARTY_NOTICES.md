@@ -11,6 +11,11 @@ MIT License, Copyright (c) 2023 shadcn
 
 SIL Open Font License 1.1, Copyright Vercel. Lizenztext: `src/assets/fonts/OFL-Geist.txt`
 
+## Geist und Geist Mono — Webschriften der Seite
+
+Werden über `next/font` beim Build geladen und selbst ausgeliefert, kein Abruf bei Google durch Besucher.
+SIL Open Font License 1.1, Copyright Vercel (Lizenztext wie oben).
+
 ---
 
 MIT License

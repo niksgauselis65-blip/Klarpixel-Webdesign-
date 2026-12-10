@@ -19,6 +19,9 @@ Stand: 10.12.2026. Geprüft anhand der LICENSE-Dateien der Repositories und der 
 | Lighthouse             | `lighthouse`                             | 13.7.0            | Apache-2.0                                    | Ja (nur Entwicklung) |
 | Prettier               | `prettier`                               | 3.10.2            | MIT                                           | Ja (nur Entwicklung) |
 
+Für Bildskripte (z. B. `website/scripts/hero-szene.mjs`) zusätzlich `sharp` 0.35.6 (Apache-2.0, nur Entwicklung;
+die mitgelieferten libvips-Binärdateien stehen unter LGPL-3.0-or-later). Ausgeliefert werden nur die erzeugten Bilder.
+
 Typische Begleitpakete von shadcn/ui, ebenfalls geprüft: `radix-ui` (MIT), `class-variance-authority`
 (Apache-2.0), `clsx` (MIT), `tailwind-merge` (MIT), `tw-animate-css` (MIT), `prettier-plugin-tailwindcss` (MIT).
 
@@ -74,7 +77,7 @@ Laufen nur beim Entwickeln, werden nicht ausgeliefert. Eingebunden über [`.clau
   automatisch über `node_modules`. Bei **kopiertem Code (shadcn/ui, Magic UI)** den Lizenzhinweis im Projekt
   behalten, z. B. in einer `THIRD_PARTY_NOTICES.md`.
 - **Apache-2.0**: Lizenz- und NOTICE-Hinweise erhalten; Änderungen an deren Quellcode kennzeichnen.
-  TypeScript, Playwright, Lighthouse und Graphify sind reine Entwicklungswerkzeuge und werden nicht an Besucher ausgeliefert.
+  TypeScript, Playwright, Lighthouse, sharp und Graphify sind reine Entwicklungswerkzeuge und werden nicht an Besucher ausgeliefert.
 
 ## Achtung
 
