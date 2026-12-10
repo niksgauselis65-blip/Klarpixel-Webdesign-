@@ -220,32 +220,6 @@
   animation: kp-caret 1s steps(1) infinite;
 }
 
-/* Umlaufender Lichtrand (Kontaktkarte) */
-@property --kp-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-@keyframes kp-spin {
-  to {
-    --kp-angle: 360deg;
-  }
-}
-.kp-glow-border {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(var(--card), var(--card)) padding-box,
-    conic-gradient(
-        from var(--kp-angle),
-        var(--border) 0 62%,
-        #3d5afe 78%,
-        #8b9cff 86%,
-        var(--border) 100%
-      )
-      border-box;
-  animation: kp-spin 7s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .kp-details::details-content {
     transition: none;
@@ -257,8 +231,7 @@
   }
   .kp-pixel,
   .kp-sharpen,
-  .kp-caret,
-  .kp-glow-border {
+  .kp-caret {
     animation: none;
   }
 }

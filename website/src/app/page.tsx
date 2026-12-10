@@ -26,7 +26,6 @@ import {
   DesignIllustration,
   SeoIllustration,
 } from "@/components/home/service-illustrations"
-import { SpotlightCard } from "@/components/home/spotlight-card"
 import { Marquee } from "@/components/magicui/marquee"
 import { FadeIn } from "@/components/motion/fade-in"
 import { Button } from "@/components/ui/button"
@@ -247,7 +246,6 @@ export default function HomePage() {
       <section className="overflow-hidden">
         <div className="mx-auto max-w-6xl px-4 pt-24 pb-24 sm:px-6 md:pt-32">
           <SectionHeading
-            eyebrow="Unser Anspruch"
             title="Aus Unschärfe wird Klarheit."
             text="Viele Websites wirken überladen und unklar. Wir bringen Ihr Angebot auf den Punkt: aufgeräumt, schnell und so gestaltet, dass Besucher zu Kunden werden."
             className="mx-auto text-center"
@@ -262,9 +260,8 @@ export default function HomePage() {
       <section id="leistungen" className="border-t bg-muted">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32">
           <SectionHeading
-            eyebrow="Leistungen"
-            title="Alles für Ihre Website aus einer Hand"
-            text="Von der ersten Idee bis zur fertigen Website und darüber hinaus."
+            title="Was wir für Sie übernehmen"
+            text="Design, Entwicklung, die Grundlagen für Google und die Pflege danach. Alles aus einer Hand."
           />
           <ul className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-6">
             {services.map((s, i) => (
@@ -274,20 +271,18 @@ export default function HomePage() {
                 delay={(i % 2) * 0.08}
                 className={s.className}
               >
-                <SpotlightCard>
-                  <div className="flex h-full flex-col gap-8 p-7 sm:p-8">
-                    {s.illustration}
-                    <div className="mt-auto">
-                      <div className="flex items-center gap-3">
-                        <span className="flex size-10 items-center justify-center rounded-xl bg-accent text-primary">
-                          <s.icon className="size-5" aria-hidden="true" />
-                        </span>
-                        <h3 className="text-xl font-semibold">{s.title}</h3>
-                      </div>
-                      <p className="mt-3 text-muted-foreground">{s.text}</p>
+                <div className="flex h-full flex-col gap-8 rounded-3xl border bg-card p-7 sm:p-8">
+                  {s.illustration}
+                  <div className="mt-auto">
+                    <div className="flex items-center gap-3">
+                      <span className="flex size-10 items-center justify-center rounded-xl bg-accent text-primary">
+                        <s.icon className="size-5" aria-hidden="true" />
+                      </span>
+                      <h3 className="text-xl font-semibold">{s.title}</h3>
                     </div>
+                    <p className="mt-3 text-muted-foreground">{s.text}</p>
                   </div>
-                </SpotlightCard>
+                </div>
               </FadeIn>
             ))}
           </ul>
@@ -300,7 +295,6 @@ export default function HomePage() {
         className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32"
       >
         <SectionHeading
-          eyebrow="Ablauf"
           title="In vier klaren Schritten online"
           text="Sie wissen jederzeit, wo Ihr Projekt steht und was als Nächstes passiert."
         />
@@ -308,19 +302,10 @@ export default function HomePage() {
       </section>
 
       {/* ---------- Qualität ---------- */}
-      <section className="relative overflow-hidden bg-ink text-white">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.04)_1px,transparent_1px)] [mask-image:radial-gradient(60%_60%_at_50%_0%,white,transparent)] bg-[size:56px_56px]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -top-40 left-1/2 size-[40rem] -translate-x-1/2 rounded-full bg-primary/25 blur-[140px]"
-        />
-        <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32">
+      <section className="bg-ink text-white">
+        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32">
           <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
             <SectionHeading
-              eyebrow="Qualität"
               title="Messbar schnell. Nicht nur schön."
               text="Diese Website erreicht in Google Lighthouse am Desktop die volle Punktzahl in allen vier Kategorien, auf dem Smartphone Spitzenwerte. Denselben Anspruch haben wir an jede Website, die wir bauen."
               dark
@@ -353,14 +338,16 @@ export default function HomePage() {
       {/* ---------- FAQ ---------- */}
       <section
         id="faq"
-        className="mx-auto max-w-3xl px-4 py-24 sm:px-6 md:py-32"
+        className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:py-32 lg:gap-20"
       >
-        <SectionHeading
-          eyebrow="FAQ"
-          title="Häufige Fragen"
-          className="mx-auto text-center"
-        />
-        <FadeIn className="mt-12">
+        <div className="md:sticky md:top-28 md:self-start">
+          <SectionHeading
+            title="Häufige Fragen"
+            text="Ihre Frage ist nicht dabei? Rufen Sie an oder schreiben Sie uns."
+          />
+          <ContactLinks className="mt-8 hidden md:grid" />
+        </div>
+        <FadeIn>
           {/* Natives <details>: funktioniert ohne JavaScript, die Browsersuche
               findet auch zugeklappte Antworten; `name` lässt immer nur eine
               Antwort offen. */}
@@ -369,7 +356,7 @@ export default function HomePage() {
               <details
                 key={f.q}
                 name="faq"
-                className="kp-details group rounded-2xl border bg-card px-6 transition-[border-color,box-shadow] open:border-primary/30 open:shadow-[0_20px_50px_-30px_rgb(61_90_254/0.4)]"
+                className="kp-details group rounded-2xl border bg-card px-6 transition-colors open:border-ink/20"
               >
                 <summary className="-mx-2 flex cursor-pointer list-none items-start justify-between gap-4 rounded-lg px-2 py-5 text-left text-base font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
                   {f.q}
@@ -388,18 +375,10 @@ export default function HomePage() {
       </section>
 
       {/* ---------- Kontakt ---------- */}
-      <section
-        id="kontakt"
-        className="relative overflow-hidden border-t bg-muted"
-      >
-        <div
-          aria-hidden="true"
-          className="absolute -right-40 bottom-0 size-[36rem] rounded-full bg-primary/10 blur-[120px]"
-        />
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 md:grid-cols-[1fr_1.35fr] md:py-32">
+      <section id="kontakt" className="border-t bg-muted">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 md:grid-cols-[1fr_1.35fr] md:py-32">
           <div>
             <SectionHeading
-              eyebrow="Kontakt"
               title="Lassen Sie uns über Ihr Projekt sprechen"
               text="Erzählen Sie kurz von Ihrem Vorhaben. Wir melden uns und vereinbaren ein unverbindliches Erstgespräch."
             />
@@ -417,35 +396,10 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
-            <ul className="mt-10 grid gap-3 font-medium">
-              <li>
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="inline-flex items-center gap-2 break-all underline-offset-4 hover:underline"
-                >
-                  <Mail
-                    className="size-4 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
-                  {siteConfig.contact.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`tel:${siteConfig.contact.phone}`}
-                  className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
-                >
-                  <Phone
-                    className="size-4 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
-                  {siteConfig.contact.phoneDisplay}
-                </a>
-              </li>
-            </ul>
+            <ContactLinks className="mt-10" />
           </div>
           <FadeIn>
-            <div className="kp-glow-border rounded-3xl p-6 shadow-[0_40px_80px_-40px_rgb(18_19_26/0.25)] sm:p-9">
+            <div className="rounded-3xl border bg-card p-6 shadow-[0_1px_2px_rgb(18_19_26/0.04),0_16px_40px_-24px_rgb(18_19_26/0.18)] sm:p-9">
               <ContactForm />
             </div>
           </FadeIn>
@@ -456,13 +410,11 @@ export default function HomePage() {
 }
 
 function SectionHeading({
-  eyebrow,
   title,
   text,
   dark,
   className,
 }: {
-  eyebrow: string
   title: string
   text?: string
   dark?: boolean
@@ -470,22 +422,7 @@ function SectionHeading({
 }) {
   return (
     <FadeIn className={cn("max-w-2xl", className)}>
-      <p
-        className={cn(
-          "inline-flex items-center gap-2 text-sm font-semibold tracking-wider uppercase",
-          dark ? "text-[#8b9cff]" : "text-primary"
-        )}
-      >
-        <span
-          aria-hidden="true"
-          className={cn(
-            "size-1.5 rounded-[2px]",
-            dark ? "bg-[#8b9cff]" : "bg-primary"
-          )}
-        />
-        {eyebrow}
-      </p>
-      <h2 className="mt-4 text-3xl leading-[1.1] font-semibold tracking-[-0.03em] sm:text-5xl">
+      <h2 className="text-3xl leading-[1.1] font-semibold tracking-[-0.03em] sm:text-5xl">
         {title}
       </h2>
       {text && (
@@ -499,5 +436,30 @@ function SectionHeading({
         </p>
       )}
     </FadeIn>
+  )
+}
+
+function ContactLinks({ className }: { className?: string }) {
+  return (
+    <ul className={cn("grid gap-3 font-medium", className)}>
+      <li>
+        <a
+          href={`mailto:${siteConfig.contact.email}`}
+          className="inline-flex items-center gap-2 break-all underline-offset-4 hover:underline"
+        >
+          <Mail className="size-4 shrink-0 text-primary" aria-hidden="true" />
+          {siteConfig.contact.email}
+        </a>
+      </li>
+      <li>
+        <a
+          href={`tel:${siteConfig.contact.phone}`}
+          className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
+        >
+          <Phone className="size-4 shrink-0 text-primary" aria-hidden="true" />
+          {siteConfig.contact.phoneDisplay}
+        </a>
+      </li>
+    </ul>
   )
 }

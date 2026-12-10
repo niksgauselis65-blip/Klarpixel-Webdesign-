@@ -70,7 +70,7 @@ test.describe("ohne JavaScript", () => {
   test("alle Abschnitte sind sichtbar", async ({ page }) => {
     await page.goto("/")
     for (const name of [
-      "Alles für Ihre Website aus einer Hand",
+      "Was wir für Sie übernehmen",
       "In vier klaren Schritten online",
       "Häufige Fragen",
     ]) {

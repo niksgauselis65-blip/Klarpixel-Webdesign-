@@ -46,20 +46,20 @@ function Stage({
 export function DesignIllustration() {
   const swatches = ["#12131a", "#3d5afe", "#8b9cff", "#e8ebff", "#f5f6f8"]
   return (
-    <Stage className="grid grid-cols-[auto_1fr] gap-5 rounded-2xl border bg-muted/60 p-5">
+    <Stage className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-2xl border bg-muted/60 p-4 sm:gap-5 sm:p-5">
       <m.div
         variants={item}
-        className="flex size-24 items-center justify-center rounded-xl border bg-background text-5xl font-semibold tracking-tight"
+        className="flex size-20 items-center justify-center rounded-xl border bg-background text-4xl font-semibold tracking-tight sm:size-24 sm:text-5xl"
       >
         Aa
       </m.div>
       <div className="grid content-center gap-3">
-        <div className="flex gap-2">
+        <div className="grid max-w-52 grid-cols-5 gap-1.5 sm:gap-2">
           {swatches.map((c) => (
             <m.span
               key={c}
               variants={item}
-              className="size-8 rounded-lg border border-black/5"
+              className="aspect-square w-full rounded-lg border border-black/5"
               style={{ backgroundColor: c }}
             />
           ))}

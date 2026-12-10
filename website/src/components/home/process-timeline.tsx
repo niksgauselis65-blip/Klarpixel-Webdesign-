@@ -62,7 +62,7 @@ export function ProcessTimeline({ steps }: { steps: Step[] }) {
               className={cn(
                 "absolute top-0 -left-14 z-10 flex size-9 items-center justify-center rounded-xl border text-sm font-semibold transition-all duration-500 md:relative md:top-auto md:left-auto",
                 isDone
-                  ? "border-primary bg-primary text-white shadow-[0_10px_30px_-8px_rgb(61_90_254/0.7)]"
+                  ? "border-primary bg-primary text-white"
                   : "bg-background text-muted-foreground"
               )}
             >
