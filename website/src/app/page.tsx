@@ -183,14 +183,13 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pt-14 pb-16 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:pt-24 md:pb-28 lg:gap-24">
           <div>
             <h1 className="text-[2.75rem] leading-[1.03] font-semibold tracking-[-0.04em] sm:text-6xl md:text-[3.25rem] lg:text-7xl">
-              Websites, die <span className="kp-sharpen">klar</span> wirken und
-              schnell laden.
+              Webdesign aus Greven, das{" "}
+              <span className="kp-sharpen">Kunden</span> bringt.
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Klarpixel ist ein Webdesign-Studio aus Greven im Münsterland. Wir
-              gestalten und entwickeln individuelle Websites für kleine und
-              mittlere Unternehmen: ohne Baukasten, mobil optimiert und so
-              gebaut, dass Google sie versteht.
+              Wir gestalten und entwickeln individuelle Websites für kleine und
+              mittlere Unternehmen im Münsterland: ohne Baukasten, mobil
+              optimiert und so gebaut, dass Google sie versteht.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
               <Button asChild size="lg" className="group h-12 px-6 text-base">

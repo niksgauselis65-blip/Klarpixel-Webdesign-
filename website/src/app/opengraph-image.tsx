@@ -31,7 +31,7 @@ export default function OpengraphImage() {
         fontFamily: "Geist",
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", maxWidth: 680 }}>
+      <div style={{ display: "flex", flexDirection: "column", maxWidth: 600 }}>
         <div style={{ fontSize: 30, color: "#8b9cff", letterSpacing: 6 }}>
           KLARPIXEL WEBDESIGN
         </div>
@@ -43,7 +43,7 @@ export default function OpengraphImage() {
             letterSpacing: -2,
           }}
         >
-          Websites, die klar wirken und schnell laden.
+          Webdesign aus Greven, das Kunden bringt.
         </div>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", width: 300, gap: 18 }}>
