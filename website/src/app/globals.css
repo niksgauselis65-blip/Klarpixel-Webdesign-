@@ -33,7 +33,6 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ink: var(--ink);
-  --animate-marquee: marquee var(--duration) infinite linear;
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -144,37 +143,15 @@
 
 /* ---------- Klarpixel-Animationen ---------- */
 
-/* Magic UI Marquee */
-@keyframes marquee {
+/* Hero: die Anfrage kommt einmal an. */
+@keyframes kp-arrive {
   from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-100% - var(--gap)));
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
-
-/* Fokus-Raster: Pixel werden nacheinander „scharf“. */
-@keyframes kp-focus {
-  from {
-    opacity: 0.08;
-    filter: blur(6px);
-  }
-}
-.kp-pixel {
-  animation: kp-focus 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-/* Wort im Hero wird scharf gestellt. */
-@keyframes kp-sharpen {
-  from {
-    filter: blur(12px);
-    opacity: 0.35;
-  }
-}
-.kp-sharpen {
-  display: inline-block;
-  animation: kp-sharpen 1.4s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.kp-arrive {
+  animation: kp-arrive 0.45s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Scharfstellen beim Scrollen (FadeIn + RevealOnScroll) */
@@ -229,8 +206,7 @@
     filter: none;
     transition-duration: 0.3s;
   }
-  .kp-pixel,
-  .kp-sharpen,
+  .kp-arrive,
   .kp-caret {
     animation: none;
   }

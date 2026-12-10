@@ -53,6 +53,8 @@ Typische Begleitpakete von shadcn/ui, ebenfalls geprüft: `radix-ui` (MIT), `cla
   (SplitText, MorphSVG, ScrollSmoother usw.). Die Lizenz ist aber **nicht Open Source**. Nach meinem Kenntnisstand
   schließt sie die Nutzung in Produkten aus, die mit Webflow konkurrieren (z. B. visuelle No-Code-Animations-Builder).
   Die Seite gsap.com/standard-license war aus dieser Umgebung nicht abrufbar, daher den Wortlaut dort einmal selbst lesen.
+- **Unslop (CC BY 4.0):** Nutzen ist frei. Wer Texte oder Bilder daraus kopiert oder bearbeitet weitergibt, muss
+  „unslop by Damir Sokolovsky (@heydamir), CC BY 4.0“ nennen. Die Website selbst enthält nichts davon.
 - **Aceternity UI:** Bedingungen unter ui.aceternity.com selbst prüfen, vor allem Namensnennung,
   Weiterverbreitung und den Unterschied zwischen Free und Pro.
 
@@ -60,10 +62,11 @@ Typische Begleitpakete von shadcn/ui, ebenfalls geprüft: `radix-ui` (MIT), `cla
 
 Laufen nur beim Entwickeln, werden nicht ausgeliefert. Eingebunden über [`.claude/settings.json`](./.claude/settings.json).
 
-| Werkzeug | Bezug                                     | Version (geprüft)        | Lizenz                                                  | Kommerziell nutzbar  |
-| -------- | ----------------------------------------- | ------------------------ | ------------------------------------------------------- | -------------------- |
-| Graphify | Plugin + Python-Paket `graphifyy` (`uvx`) | 0.9.129 (Commit 10e7522) | Apache-2.0 (frühere Beiträge zusätzlich MIT, s. NOTICE) | Ja (nur Entwicklung) |
-| Ponytail | Plugin                                    | 5.3.3 (Commit ebd8654)   | MIT                                                     | Ja (nur Entwicklung) |
+| Werkzeug | Bezug                                     | Version (geprüft)        | Lizenz                                                  | Kommerziell nutzbar                             |
+| -------- | ----------------------------------------- | ------------------------ | ------------------------------------------------------- | ----------------------------------------------- |
+| Graphify | Plugin + Python-Paket `graphifyy` (`uvx`) | 0.9.129 (Commit 10e7522) | Apache-2.0 (frühere Beiträge zusätzlich MIT, s. NOTICE) | Ja (nur Entwicklung)                            |
+| Ponytail | Plugin                                    | 5.3.3 (Commit ebd8654)   | MIT                                                     | Ja (nur Entwicklung)                            |
+| Unslop   | Plugin (nur Anleitung, kein Code)         | Commit 8091f22           | **CC BY 4.0**                                           | Ja (nur Entwicklung), mit Namensnennung (s. u.) |
 
 ## Pflichten
 

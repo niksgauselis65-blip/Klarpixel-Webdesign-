@@ -7,10 +7,6 @@ Die npm-Abhängigkeiten bringen ihre Lizenzen in `node_modules` selbst mit.
 
 MIT License, Copyright (c) 2023 shadcn
 
-## Magic UI — `src/components/magicui/marquee.tsx`
-
-MIT License, Copyright (c) Magic UI
-
 ## Geist — `src/assets/fonts/Geist-SemiBold.ttf`
 
 SIL Open Font License 1.1, Copyright Vercel. Lizenztext: `src/assets/fonts/OFL-Geist.txt`

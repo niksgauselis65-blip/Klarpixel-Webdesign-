@@ -82,6 +82,7 @@ festgelegt. Sie helfen nur bei der Entwicklung und werden nie an Website-Besuche
 | -------- | ------------------------------------------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------- |
 | Ponytail | Hält Claude zur einfachsten Lösung an: YAGNI, Standardmittel zuerst, keine Abstraktion auf Vorrat | Node.js       | Feld „Webhook URL“ leer lassen, dann verlässt nichts den Rechner            |
 | Graphify | Wissensgraph über Code und Doku, damit Claude Zusammenhänge findet, ohne alles zu lesen           | `uv` (`uvx`)  | Code wird lokal analysiert; Ausgabe in `graphify-out/` wird nicht committet |
+| Unslop   | Anleitung, mit der Claude KI-typische Oberflächen findet und zu eigenständigem Design umbaut      | –             | Bei jedem Design-Durchgang anwenden; Prüfliste und Werte stehen im Plugin   |
 
 - Aktivieren: Ordner in Claude Code öffnen, dem Ordner vertrauen, dann über `/plugin` installieren.
 - Bei Konflikten gelten die Regeln dieser Datei. Ponytail kürzt Code, nicht den Qualitätsanspruch:

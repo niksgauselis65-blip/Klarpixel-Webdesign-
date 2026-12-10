@@ -16,8 +16,8 @@ import {
 } from "lucide-react"
 
 import { ContactForm } from "@/components/contact-form"
-import { FokusRaster } from "@/components/fokus-raster"
 import { FocusShowcase } from "@/components/home/focus-showcase"
+import { HeroPhone } from "@/components/home/hero-phone"
 import { LighthouseScores } from "@/components/home/lighthouse-scores"
 import { ProcessTimeline } from "@/components/home/process-timeline"
 import {
@@ -26,7 +26,6 @@ import {
   DesignIllustration,
   SeoIllustration,
 } from "@/components/home/service-illustrations"
-import { Marquee } from "@/components/magicui/marquee"
 import { FadeIn } from "@/components/motion/fade-in"
 import { Button } from "@/components/ui/button"
 import { lighthouse } from "@/config/lighthouse"
@@ -40,16 +39,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 }
 
-const keywords = [
-  "Unternehmenswebsites",
-  "Landingpages",
-  "Onepager",
-  "Website-Relaunch",
-  "Mobile First",
-  "SEO-Grundlagen",
-  "Barrierefreiheit",
-  "Kontaktformulare",
-  "Performance",
+// Ruhige Faktenzeile unter dem Hero, nur Aussagen, die auch weiter unten stehen.
+const facts = [
+  "Kostenloses Erstgespräch",
+  "Verbindliches Angebot vorab",
+  "Individuell statt Baukasten",
+  "Persönlich in Greven",
 ]
 
 const services = [
@@ -177,14 +172,14 @@ export default function HomePage() {
 
       {/* ---------- Hero ---------- */}
       {/* Liegt hinter dem (anfangs transparenten) Header. Bewusst ruhig:
-          weißer Grund, eine Schriftfarbe, die Bildmarke als einziges Motiv.
-          Text nicht per JS animieren, damit der LCP sofort steht. */}
+          weißer Grund, eine Schriftfarbe, als einziges Motiv eine
+          Beispiel-Website mit eingehender Anfrage. Text nicht animieren,
+          damit der LCP sofort steht. */}
       <section className="-mt-16 pt-16">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pt-14 pb-16 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:pt-24 md:pb-28 lg:gap-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pt-14 pb-16 sm:px-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:pt-20 md:pb-24 lg:gap-24">
           <div>
-            <h1 className="text-[2.75rem] leading-[1.03] font-semibold tracking-[-0.04em] sm:text-6xl md:text-[3.25rem] lg:text-7xl">
-              Webdesign aus Greven, das{" "}
-              <span className="kp-sharpen">Kunden</span> bringt.
+            <h1 className="text-[2.75rem] leading-[1.04] font-medium tracking-[-0.03em] sm:text-6xl md:text-[3.25rem] lg:text-7xl">
+              Webdesign aus Greven, das Kunden bringt
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
               Wir gestalten und entwickeln individuelle Websites für kleine und
@@ -209,43 +204,34 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <FokusRaster className="hidden w-full max-w-[26rem] justify-self-end md:grid" />
+          <HeroPhone className="md:mr-0" />
         </div>
       </section>
 
-      {/* ---------- Laufband (Magic UI) ---------- */}
-      <section aria-label="Was wir bauen" className="border-y bg-background">
-        <ul className="sr-only">
-          {keywords.map((k) => (
-            <li key={k}>{k}</li>
+      {/* ---------- Auf einen Blick ---------- */}
+      <section aria-label="Auf einen Blick" className="border-y">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 px-4 sm:px-6 lg:grid-cols-4">
+          {facts.map((f, i) => (
+            <li
+              key={f}
+              className={cn(
+                "py-5 pr-4 text-[15px] text-muted-foreground lg:py-6",
+                i % 2 === 1 && "pl-4 max-lg:border-l",
+                i > 1 && "max-lg:border-t",
+                i > 0 && "lg:border-l lg:pl-6"
+              )}
+            >
+              {f}
+            </li>
           ))}
         </ul>
-        <Marquee
-          aria-hidden="true"
-          pauseOnHover
-          repeat={3}
-          className="[mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)] py-5 [--duration:45s] [--gap:2.5rem] motion-reduce:[&>div]:[animation-play-state:paused]"
-        >
-          {keywords.map((k, i) => (
-            <span
-              key={k}
-              className="flex items-center gap-10 text-lg font-medium whitespace-nowrap text-foreground/70"
-            >
-              {k}
-              <span
-                className="size-2 rounded-[3px] bg-primary"
-                style={{ opacity: [0.3, 0.6, 1][i % 3] }}
-              />
-            </span>
-          ))}
-        </Marquee>
       </section>
 
       {/* ---------- Showcase: Aus Unschärfe wird Klarheit ---------- */}
       <section className="overflow-hidden">
         <div className="mx-auto max-w-6xl px-4 pt-24 pb-24 sm:px-6 md:pt-32">
           <SectionHeading
-            title="Aus Unschärfe wird Klarheit."
+            title="Aus Unschärfe wird Klarheit"
             text="Viele Websites wirken überladen und unklar. Wir bringen Ihr Angebot auf den Punkt: aufgeräumt, schnell und so gestaltet, dass Besucher zu Kunden werden."
             className="mx-auto text-center"
           />
@@ -305,7 +291,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32">
           <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
             <SectionHeading
-              title="Messbar schnell. Nicht nur schön."
+              title="Messbar schnell, nicht nur schön"
               text="Diese Website erreicht in Google Lighthouse am Desktop die volle Punktzahl in allen vier Kategorien, auf dem Smartphone Spitzenwerte. Denselben Anspruch haben wir an jede Website, die wir bauen."
               dark
             />
@@ -421,7 +407,7 @@ function SectionHeading({
 }) {
   return (
     <FadeIn className={cn("max-w-2xl", className)}>
-      <h2 className="text-3xl leading-[1.1] font-semibold tracking-[-0.03em] sm:text-5xl">
+      <h2 className="text-3xl leading-[1.1] font-medium tracking-[-0.03em] sm:text-5xl">
         {title}
       </h2>
       {text && (
