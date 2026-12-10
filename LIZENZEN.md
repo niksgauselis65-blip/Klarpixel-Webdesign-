@@ -1,6 +1,6 @@
 # Lizenzübersicht – Klarpixel-Stack
 
-Stand: 09.12.2026. Geprüft anhand der LICENSE-Dateien der Repositories und der Lizenzangaben im npm-Registry.
+Stand: 10.12.2026. Geprüft anhand der LICENSE-Dateien der Repositories und der Lizenzangaben im npm-Registry.
 **Keine Rechtsberatung.** Im Zweifel juristisch prüfen lassen.
 
 | Bibliothek             | npm-Paket                                | Version (geprüft) | Lizenz                                        | Kommerziell nutzbar  |
@@ -56,13 +56,22 @@ Typische Begleitpakete von shadcn/ui, ebenfalls geprüft: `radix-ui` (MIT), `cla
 - **Aceternity UI:** Bedingungen unter ui.aceternity.com selbst prüfen, vor allem Namensnennung,
   Weiterverbreitung und den Unterschied zwischen Free und Pro.
 
+## Entwicklungswerkzeuge (Claude-Code-Plugins)
+
+Laufen nur beim Entwickeln, werden nicht ausgeliefert. Eingebunden über [`.claude/settings.json`](./.claude/settings.json).
+
+| Werkzeug | Bezug                                     | Version (geprüft)        | Lizenz                                                  | Kommerziell nutzbar  |
+| -------- | ----------------------------------------- | ------------------------ | ------------------------------------------------------- | -------------------- |
+| Graphify | Plugin + Python-Paket `graphifyy` (`uvx`) | 0.9.129 (Commit 10e7522) | Apache-2.0 (frühere Beiträge zusätzlich MIT, s. NOTICE) | Ja (nur Entwicklung) |
+| Ponytail | Plugin                                    | 5.3.3 (Commit ebd8654)   | MIT                                                     | Ja (nur Entwicklung) |
+
 ## Pflichten
 
 - **MIT / ISC**: Copyright- und Lizenzhinweis muss in Kopien erhalten bleiben. Bei npm-Paketen geschieht das
   automatisch über `node_modules`. Bei **kopiertem Code (shadcn/ui, Magic UI)** den Lizenzhinweis im Projekt
   behalten, z. B. in einer `THIRD_PARTY_NOTICES.md`.
 - **Apache-2.0**: Lizenz- und NOTICE-Hinweise erhalten; Änderungen an deren Quellcode kennzeichnen.
-  TypeScript, Playwright und Lighthouse sind reine Entwicklungswerkzeuge und werden nicht an Besucher ausgeliefert.
+  TypeScript, Playwright, Lighthouse und Graphify sind reine Entwicklungswerkzeuge und werden nicht an Besucher ausgeliefert.
 
 ## Achtung
 

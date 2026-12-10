@@ -73,6 +73,21 @@ Schwere Effekte (3D, Partikel, WebGL-Hintergründe) dürfen die Lighthouse-Ziele
 4. `npx playwright test`
 5. Lighthouse gegen den Produktions-Build (`npm run start`), mobil und Desktop
 
+## Entwicklungswerkzeuge (Claude Code)
+
+Als Projekt-Plugins in [`.claude/settings.json`](./.claude/settings.json) eingetragen und auf einen geprüften Commit
+festgelegt. Sie helfen nur bei der Entwicklung und werden nie an Website-Besucher ausgeliefert.
+
+| Werkzeug | Zweck                                                                                             | Voraussetzung | Hinweis                                                                     |
+| -------- | ------------------------------------------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------- |
+| Ponytail | Hält Claude zur einfachsten Lösung an: YAGNI, Standardmittel zuerst, keine Abstraktion auf Vorrat | Node.js       | Feld „Webhook URL“ leer lassen, dann verlässt nichts den Rechner            |
+| Graphify | Wissensgraph über Code und Doku, damit Claude Zusammenhänge findet, ohne alles zu lesen           | `uv` (`uvx`)  | Code wird lokal analysiert; Ausgabe in `graphify-out/` wird nicht committet |
+
+- Aktivieren: Ordner in Claude Code öffnen, dem Ordner vertrauen, dann über `/plugin` installieren.
+- Bei Konflikten gelten die Regeln dieser Datei. Ponytail kürzt Code, nicht den Qualitätsanspruch:
+  Barrierefreiheit, SEO, Tests und Rechtliches bleiben Pflicht.
+- Version anheben: neuen Commit prüfen, `ref` in `.claude/settings.json` ändern und [LIZENZEN.md](./LIZENZEN.md) aktualisieren.
+
 ## Lizenzen
 
 Übersicht und Pflichten siehe [LIZENZEN.md](./LIZENZEN.md). Neue Abhängigkeiten vor dem Einsatz auf
