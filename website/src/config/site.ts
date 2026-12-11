@@ -1,6 +1,7 @@
 /**
  * Zentrale Firmendaten von Klarpixel Webdesign.
- * TODO vor Veröffentlichung: alle mit „PLATZHALTER“ markierten Werte ersetzen.
+ * TODO vor Veröffentlichung: alle mit „PLATZHALTER“ markierten Werte ersetzen
+ * (Domain, Hoster).
  * Diese Daten erscheinen öffentlich (Impressum, Footer, strukturierte Daten).
  */
 export const siteConfig = {
@@ -25,8 +26,18 @@ export const siteConfig = {
   legal: {
     /** Inhaber (Einzelunternehmen): voller Name gehört ins Impressum. */
     owner: "Niks Gauselis",
-    register: "Nicht eingetragen", // PLATZHALTER: ggf. Handelsregister
-    vatId: "PLATZHALTER", // oder Hinweis auf Kleinunternehmerregelung
+    form: "Einzelunternehmen",
+    /** USt-IdNr., falls vorhanden; leer lassen bei Kleinunternehmerregelung. */
+    vatId: "",
+    /** Hoster für die Datenschutzerklärung. PLATZHALTER: vor Veröffentlichung eintragen. */
+    hosting: { name: "", address: "" },
+    /** Versand des Kontaktformulars (siehe src/app/actions/contact.ts). */
+    emailService: { name: "Resend, Inc.", address: "San Francisco, USA" },
+    /** Postfach, in dem Anfragen ankommen (Gmail). */
+    mailbox: {
+      name: "Google Ireland Limited",
+      address: "Gordon House, Barrow Street, Dublin 4, Irland",
+    },
   },
   nav: [
     { label: "Leistungen", href: "/#leistungen" },

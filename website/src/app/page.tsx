@@ -319,7 +319,10 @@ export default function HomePage() {
       </section>
 
       {/* ---------- Qualität ---------- */}
-      <section data-header-dark className="bg-ink text-white">
+      <section
+        data-header-dark
+        className="bg-ink text-white dark:border-y dark:border-border"
+      >
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32">
           <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
             <SectionHeading

@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation"
 import { ArrowRight } from "lucide-react"
 
 import { MobileNav } from "@/components/mobile-nav"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
@@ -32,14 +33,25 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" aria-label={`${siteConfig.name} – Startseite`}>
+          {/* Helles Logo auf dunklem Grund: über dunklen Abschnitten und im
+              dunklen Farbschema (per CSS, ohne auf JavaScript zu warten). */}
           <Image
-            src={onDark ? "/logo-negativ.svg" : "/logo.svg"}
+            src="/logo.svg"
             alt={siteConfig.name}
             width={1487}
             height={344}
             priority
             unoptimized
-            className="h-8 w-auto"
+            className={cn("h-8 w-auto dark:hidden", onDark && "hidden")}
+          />
+          <Image
+            src="/logo-negativ.svg"
+            alt={siteConfig.name}
+            width={1487}
+            height={344}
+            priority
+            unoptimized
+            className={cn("hidden h-8 w-auto dark:block", onDark && "block")}
           />
         </Link>
 
@@ -72,7 +84,8 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
+          <ThemeToggle onDark={onDark} />
           <Button
             asChild
             size="sm"

@@ -8,7 +8,10 @@ export function SiteFooter() {
   const { contact, address } = siteConfig
 
   return (
-    <footer data-header-dark className="bg-ink text-white">
+    <footer
+      data-header-dark
+      className="bg-ink text-white dark:border-t dark:border-border"
+    >
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_auto]">
         <div>
           <Image

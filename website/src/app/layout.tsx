@@ -46,15 +46,26 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0d14" },
+  ],
 }
+
+// Setzt das Farbschema vor dem ersten Zeichnen, damit nichts aufblitzt:
+// gespeicherte Wahl (Schalter im Header), sonst Systemeinstellung.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="de"
       className={`${fontBody.variable} ${fontMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <noscript>
           {/* Ohne JavaScript: animierte Inhalte sofort zeigen. */}

@@ -24,6 +24,13 @@ den Betrieb tut. Ruhige Flächen, eine Signalfarbe, konkrete Beispiele statt Pla
 Beispielfirma „Ihre Firma“ hat eigene Farben (`src/components/home/sample-brand.ts`) und wird nie mit
 Klarpixel-Farben gemischt.
 
+### Dunkles Farbschema
+
+Folgt der Systemeinstellung; der Schalter im Header überschreibt sie und merkt sich die Wahl (localStorage).
+Seitengrund Nacht `#0B0D14`, abgesetzte Abschnitte `#10131B`, Karten `#141823`, Linien `#222734`, Text
+`#EEF0F5` / `#A3A9B8`. Notizen und Hauptbutton kehren sich um (hell auf dunkel). Die Beispielfirma bleibt hell:
+sie ist eine Kundenseite, kein Teil unserer Oberfläche.
+
 ## Schrift
 
 - Geist 400 und 500 für alles; keine fetten Schnitte. Überschriften `tracking-[-0.03em]`, ohne Punkt am Ende.

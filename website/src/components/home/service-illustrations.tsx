@@ -84,7 +84,7 @@ export function DesignIllustration() {
               className="flex items-center gap-3"
             >
               <span
-                className="size-8 shrink-0 rounded-lg border border-black/5"
+                className="size-8 shrink-0 rounded-lg border border-black/5 dark:border-white/10"
                 style={{ backgroundColor: c.hex }}
               />
               <span className="text-xs leading-snug">
@@ -109,10 +109,10 @@ export function MobileIllustration() {
     <Stage className="relative min-h-56 flex-1 overflow-hidden rounded-2xl border bg-muted/60">
       <m.div
         variants={item}
-        className="absolute inset-x-0 -bottom-20 mx-auto w-44 rounded-[26px] border-[5px] border-ink px-3.5 pt-4 pb-10"
+        className="absolute inset-x-0 -bottom-20 mx-auto w-44 rounded-[26px] border-[5px] border-ink px-3.5 pt-4 pb-10 dark:border-[#2c3242]"
         style={{ backgroundColor: SAMPLE.paper, color: SAMPLE.ink }}
       >
-        <span className="absolute inset-x-0 -top-11 mx-auto flex h-6 w-fit items-center rounded-[5px] bg-ink px-2 font-mono text-[11px] whitespace-nowrap text-white">
+        <span className="absolute inset-x-0 -top-11 mx-auto flex h-6 w-fit items-center rounded-[5px] bg-foreground px-2 font-mono text-[11px] whitespace-nowrap text-background">
           Mobil zuerst gebaut
         </span>
         <div className="flex items-center justify-between text-[11px] font-medium">
@@ -156,7 +156,7 @@ export function SeoIllustration() {
       <m.div variants={item} className="rounded-xl border bg-background p-4">
         <div className="flex items-center gap-2.5">
           <span
-            className="size-6 rounded-full border border-black/5"
+            className="size-6 rounded-full border border-black/5 dark:border-white/10"
             style={{ backgroundColor: SAMPLE.brand }}
           />
           <span className="text-xs leading-tight">
@@ -166,7 +166,7 @@ export function SeoIllustration() {
             </span>
           </span>
         </div>
-        <p className="mt-2.5 text-[15px] leading-snug text-[#1a0dab]">
+        <p className="mt-2.5 text-[15px] leading-snug text-[#1a0dab] dark:text-[#8ab4f8]">
           Badsanierung in Greven | Ihre Firma
         </p>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -179,7 +179,7 @@ export function SeoIllustration() {
           <m.span
             key={t}
             variants={item}
-            className="flex h-6 items-center rounded-[5px] bg-ink px-2 font-mono text-[11px] text-white"
+            className="flex h-6 items-center rounded-[5px] bg-foreground px-2 font-mono text-[11px] text-background"
           >
             {t}
           </m.span>
@@ -204,9 +204,9 @@ export function CareIllustration() {
       </m.p>
       <m.p
         variants={item}
-        className="max-w-sm justify-self-end rounded-2xl rounded-br-md bg-ink px-4 py-3 text-[15px] leading-snug text-white"
+        className="max-w-sm justify-self-end rounded-2xl rounded-br-md bg-foreground px-4 py-3 text-[15px] leading-snug text-background"
       >
-        <span className="mb-1 block font-mono text-[11px] text-white/60">
+        <span className="mb-1 block font-mono text-[11px] text-background/60">
           Klarpixel
         </span>
         Erledigt, ist online.

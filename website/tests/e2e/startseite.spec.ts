@@ -86,3 +86,20 @@ test.describe("ohne JavaScript", () => {
     }
   })
 })
+
+test("Farbschema folgt dem System und der Schalter merkt sich die Wahl", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" })
+  await page.goto("/")
+  const html = page.locator("html")
+  await expect(html).toHaveClass(/\bdark\b/)
+
+  await page
+    .getByRole("button", { name: "Helles oder dunkles Farbschema" })
+    .click()
+  await expect(html).not.toHaveClass(/\bdark\b/)
+
+  await page.reload()
+  await expect(html).not.toHaveClass(/\bdark\b/)
+})

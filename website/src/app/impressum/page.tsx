@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/impressum" },
 }
 
-// Vorlage – vor Veröffentlichung mit dem Kunden prüfen und ggf. rechtlich
-// prüfen lassen (Rechtsform, Aufsichtsbehörde, Kammer usw. ergänzen).
+// Einzelunternehmen ohne Handelsregistereintrag: kein Registerabschnitt.
+// Die USt-ID erscheint nur, wenn sie in src/config/site.ts eingetragen ist.
 export default function ImpressumPage() {
   const { name, address, contact, legal } = siteConfig
 
@@ -22,7 +22,7 @@ export default function ImpressumPage() {
           <p className="mt-2">
             {legal.owner}
             <br />
-            {name}
+            {name} ({legal.form})
             <br />
             {address.street}
             <br />
@@ -39,17 +39,14 @@ export default function ImpressumPage() {
           </p>
         </section>
 
-        <section>
-          <h2 className="text-xl font-medium">Registereintrag</h2>
-          <p className="mt-2">{legal.register}</p>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-medium">Umsatzsteuer-ID</h2>
-          <p className="mt-2">
-            Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: {legal.vatId}
-          </p>
-        </section>
+        {legal.vatId && (
+          <section>
+            <h2 className="text-xl font-medium">Umsatzsteuer-ID</h2>
+            <p className="mt-2">
+              Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: {legal.vatId}
+            </p>
+          </section>
+        )}
       </div>
     </article>
   )
