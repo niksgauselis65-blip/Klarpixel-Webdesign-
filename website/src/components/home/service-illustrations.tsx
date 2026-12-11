@@ -4,6 +4,8 @@ import { Check } from "lucide-react"
 import { type Variants } from "motion/react"
 import * as m from "motion/react-m"
 
+import { SAMPLE, SAMPLE_COLORS } from "@/components/home/sample-brand"
+
 // Kleine, dekorative Illustrationen für die Leistungs-Karten.
 // Sie spielen einmal ab, sobald sie sichtbar werden.
 
@@ -43,49 +45,83 @@ function Stage({
   )
 }
 
+/* Gestaltungsblatt der Beispielfirma: Schrift, Hauptbutton und Farben, aus
+   denen ihre Website im Hero gebaut ist. */
 export function DesignIllustration() {
-  const swatches = ["#12131a", "#3d5afe", "#8b9cff", "#e8ebff", "#f5f6f8"]
   return (
-    <Stage className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-2xl border bg-muted/60 p-4 sm:gap-5 sm:p-5">
-      <m.div
-        variants={item}
-        className="flex size-20 items-center justify-center rounded-xl border bg-background text-4xl font-semibold tracking-tight sm:size-24 sm:text-5xl"
-      >
-        Aa
-      </m.div>
-      <div className="grid content-center gap-3">
-        <div className="grid max-w-52 grid-cols-5 gap-1.5 sm:gap-2">
-          {swatches.map((c) => (
-            <m.span
-              key={c}
-              variants={item}
-              className="aspect-square w-full rounded-lg border border-black/5"
-              style={{ backgroundColor: c }}
-            />
-          ))}
-        </div>
-        <m.div variants={item} className="grid gap-1.5">
-          <span className="h-2 w-full rounded-full bg-ink/15" />
-          <span className="h-2 w-3/4 rounded-full bg-ink/15" />
+    <Stage className="@container rounded-2xl border bg-muted/60 p-4 sm:p-5 lg:h-56">
+      {/* Zweispaltig, sobald die Karte breit genug ist */}
+      <div className="grid h-full gap-4 @md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+        <m.div
+          variants={item}
+          className="flex flex-col rounded-xl border p-5"
+          style={{
+            backgroundColor: SAMPLE.paper,
+            color: SAMPLE.ink,
+            borderColor: SAMPLE.line,
+          }}
+        >
+          <span
+            className="font-mono text-[11px]"
+            style={{ color: SAMPLE.muted }}
+          >
+            Überschrift
+          </span>
+          <p className="mt-1.5 text-[1.75rem] leading-[1.1] font-medium tracking-[-0.03em]">
+            Ihr neues Bad
+          </p>
+          <span
+            className="mt-5 flex h-9 w-fit items-center rounded-lg px-4 text-sm font-medium text-white @md:mt-auto"
+            style={{ backgroundColor: SAMPLE.brand }}
+          >
+            Beratung anfragen
+          </span>
         </m.div>
-        <m.span variants={item} className="h-7 w-24 rounded-lg bg-primary" />
+        <ul className="grid grid-cols-2 gap-3 @md:grid-cols-1 @md:content-between">
+          {SAMPLE_COLORS.map((c) => (
+            <m.li
+              key={c.hex}
+              variants={item}
+              className="flex items-center gap-3"
+            >
+              <span
+                className="size-8 shrink-0 rounded-lg border border-black/5"
+                style={{ backgroundColor: c.hex }}
+              />
+              <span className="text-xs leading-snug">
+                <span className="block font-medium">{c.name}</span>
+                <span className="font-mono text-muted-foreground">
+                  {c.hex.toUpperCase()}
+                </span>
+              </span>
+            </m.li>
+          ))}
+        </ul>
       </div>
     </Stage>
   )
 }
 
 /* Die Beispielseite aus dem Hero, so wie sie auf dem Handy aussieht. Das
-   Handy ragt vom unteren Rand ins Bild, wie das Browserfenster im Hero. */
+   Handy ragt vom unteren Rand ins Bild, wie das Browserfenster im Hero.
+   Die Fläche wächst mit der Karte, damit der Text unten bündig bleibt. */
 export function MobileIllustration() {
   return (
-    <Stage className="relative h-56 overflow-hidden rounded-2xl border bg-muted/60">
+    <Stage className="relative min-h-56 flex-1 overflow-hidden rounded-2xl border bg-muted/60">
       <m.div
         variants={item}
-        className="absolute inset-x-0 -bottom-20 mx-auto w-44 rounded-[26px] border-[5px] border-ink bg-[#f6f4ef] px-3.5 pt-4 pb-10 text-[#1d2420]"
+        className="absolute inset-x-0 -bottom-20 mx-auto w-44 rounded-[26px] border-[5px] border-ink px-3.5 pt-4 pb-10"
+        style={{ backgroundColor: SAMPLE.paper, color: SAMPLE.ink }}
       >
+        <span className="absolute inset-x-0 -top-11 mx-auto flex h-6 w-fit items-center rounded-[5px] bg-ink px-2 font-mono text-[11px] whitespace-nowrap text-white">
+          Mobil zuerst gebaut
+        </span>
         <div className="flex items-center justify-between text-[11px] font-medium">
           <span className="flex items-center gap-1.5">
-            <span className="size-3.5 rounded-[4px] bg-[#2f5d50]" />
+            <span
+              className="size-3.5 rounded-[4px]"
+              style={{ backgroundColor: SAMPLE.brand }}
+            />
             Ihre Firma
           </span>
           <span className="grid gap-[3px]">
@@ -96,19 +132,19 @@ export function MobileIllustration() {
         <p className="mt-5 text-[15px] leading-[1.15] font-medium tracking-[-0.02em]">
           Ihr neues Bad, geplant und gebaut aus einer Hand
         </p>
-        <span className="mt-4 flex h-8 items-center justify-center rounded-md bg-[#2f5d50] text-[11px] font-medium text-white">
+        <span
+          className="mt-4 flex h-8 items-center justify-center rounded-md text-[11px] font-medium text-white"
+          style={{ backgroundColor: SAMPLE.brand }}
+        >
           Beratung anfragen
         </span>
-        <span className="mt-2 flex h-8 items-center justify-center rounded-md border border-[#1d2420]/10 text-[11px] font-medium">
+        <span
+          className="mt-2 flex h-8 items-center justify-center rounded-md border text-[11px] font-medium"
+          style={{ borderColor: SAMPLE.line }}
+        >
           Anrufen
         </span>
       </m.div>
-      <m.span
-        variants={item}
-        className="absolute inset-x-0 top-5 mx-auto flex h-6 w-fit items-center rounded-[5px] bg-ink px-2 font-mono text-[11px] text-white"
-      >
-        Mobil zuerst gebaut
-      </m.span>
     </Stage>
   )
 }

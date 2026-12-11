@@ -1,5 +1,6 @@
 import { ArrowRight, Check, Lock } from "lucide-react"
 
+import { SAMPLE } from "@/components/home/sample-brand"
 import { cn } from "@/lib/utils"
 
 /* Beispiel-Website eines Handwerksbetriebs im Browserfenster: das, was wir
@@ -7,14 +8,6 @@ import { cn } from "@/lib/utils"
    bekommt. Die Nummern verweisen auf „Aus Unschärfe wird Klarheit“ darunter,
    wo dieselben Punkte als Text stehen. Daher hier für Screenreader
    ausgeblendet. */
-
-const SITE = {
-  brand: "#2f5d50",
-  paper: "#f6f4ef",
-  ink: "#1d2420",
-  muted: "#5b625d",
-  line: "rgb(29 36 32 / 0.1)",
-}
 
 const fields: [string, string][] = [
   ["Name", "Familie Becker"],
@@ -46,29 +39,29 @@ export function SampleSite({ className }: { className?: string }) {
       {/* Die Beispielseite */}
       <div
         className="overflow-hidden rounded-[14px]"
-        style={{ backgroundColor: SITE.paper, color: SITE.ink }}
+        style={{ backgroundColor: SAMPLE.paper, color: SAMPLE.ink }}
       >
         <div
           className="flex h-16 items-center justify-between border-b px-8 text-sm"
-          style={{ borderColor: SITE.line }}
+          style={{ borderColor: SAMPLE.line }}
         >
           <span className="flex items-center gap-2.5 font-medium">
             <span
               className="size-6 rounded-[7px]"
-              style={{ backgroundColor: SITE.brand }}
+              style={{ backgroundColor: SAMPLE.brand }}
             />
             Ihre Firma
           </span>
           <span
             className="flex items-center gap-8"
-            style={{ color: SITE.muted }}
+            style={{ color: SAMPLE.muted }}
           >
             <span>Leistungen</span>
             <span>Über uns</span>
             <span>Referenzen</span>
             <span
               className="flex h-9 items-center rounded-lg px-4 font-medium text-white"
-              style={{ backgroundColor: SITE.brand }}
+              style={{ backgroundColor: SAMPLE.brand }}
             >
               Anfrage senden
             </span>
@@ -83,7 +76,7 @@ export function SampleSite({ className }: { className?: string }) {
             </p>
             <p
               className="mt-5 max-w-md text-base leading-7"
-              style={{ color: SITE.muted }}
+              style={{ color: SAMPLE.muted }}
             >
               Meisterbetrieb in Greven. Beratung vor Ort, ein fester
               Ansprechpartner und eine saubere Übergabe.
@@ -91,7 +84,7 @@ export function SampleSite({ className }: { className?: string }) {
             <div className="mt-8 flex gap-3 text-sm font-medium">
               <span
                 className="relative flex h-11 items-center gap-2 rounded-lg px-5 text-white"
-                style={{ backgroundColor: SITE.brand }}
+                style={{ backgroundColor: SAMPLE.brand }}
               >
                 Beratung anfragen
                 <ArrowRight className="size-4" strokeWidth={1.5} />
@@ -99,7 +92,7 @@ export function SampleSite({ className }: { className?: string }) {
               </span>
               <span
                 className="relative flex h-11 items-center rounded-lg border px-5"
-                style={{ borderColor: SITE.line }}
+                style={{ borderColor: SAMPLE.line }}
               >
                 Anrufen
                 <Mark n={4} className="-top-3 -right-3" />
@@ -110,7 +103,7 @@ export function SampleSite({ className }: { className?: string }) {
           {/* Anfrage, die gerade abgeschickt wird */}
           <div
             className="relative rounded-2xl border bg-white p-6"
-            style={{ borderColor: SITE.line }}
+            style={{ borderColor: SAMPLE.line }}
           >
             <Mark n={3} className="-top-3 -left-3" />
             <p className="text-sm font-medium">Anfrage</p>
@@ -119,9 +112,9 @@ export function SampleSite({ className }: { className?: string }) {
                 <div
                   key={label}
                   className="grid gap-1 rounded-lg border px-3 py-2"
-                  style={{ borderColor: SITE.line }}
+                  style={{ borderColor: SAMPLE.line }}
                 >
-                  <dt className="text-xs" style={{ color: SITE.muted }}>
+                  <dt className="text-xs" style={{ color: SAMPLE.muted }}>
                     {label}
                   </dt>
                   <dd>{value}</dd>
@@ -130,7 +123,7 @@ export function SampleSite({ className }: { className?: string }) {
             </dl>
             <div
               className="mt-4 flex h-10 items-center justify-center gap-2 rounded-lg text-sm font-medium text-white"
-              style={{ backgroundColor: SITE.brand }}
+              style={{ backgroundColor: SAMPLE.brand }}
             >
               <Check className="size-4" strokeWidth={1.5} />
               Gesendet
@@ -147,9 +140,10 @@ function Mark({ n, className }: { n: number; className?: string }) {
   return (
     <span
       className={cn(
-        "absolute z-10 flex size-6 items-center justify-center rounded-[6px] bg-primary font-mono text-xs text-white ring-4 ring-[#f6f4ef]",
+        "absolute z-10 flex size-6 items-center justify-center rounded-[6px] bg-primary font-mono text-xs text-white",
         className
       )}
+      style={{ boxShadow: `0 0 0 4px ${SAMPLE.paper}` }}
     >
       {n}
     </span>

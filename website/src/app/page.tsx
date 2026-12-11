@@ -73,28 +73,28 @@ const services = [
     title: "Webdesign",
     text: "Ein Design, das zu Ihrem Unternehmen passt, statt einer Vorlage von der Stange. Farben, Schrift und Aufbau entstehen für Sie, klar strukturiert, damit Besucher sofort finden, was sie suchen.",
     illustration: <DesignIllustration />,
-    className: "md:col-span-4",
+    className: "lg:col-span-4",
   },
   {
     icon: Code2,
     title: "Entwicklung",
     text: "Moderne, saubere Technik ohne Baukasten-Ballast. Ihre Website lädt schnell und läuft stabil.",
     illustration: <MobileIllustration />,
-    className: "md:col-span-2",
+    className: "lg:col-span-2",
   },
   {
     icon: Search,
     title: "SEO-Grundlagen",
     text: "Struktur, Seitentitel, strukturierte Daten und Sitemap, damit Google Ihre Website versteht.",
     illustration: <SeoIllustration />,
-    className: "md:col-span-2",
+    className: "lg:col-span-2",
   },
   {
     icon: LifeBuoy,
     title: "Betreuung",
     text: "Auch nach dem Start bleiben wir ansprechbar: für Änderungen an Inhalten, technische Updates und neue Seiten. Ihre Website wächst mit Ihrem Unternehmen.",
     illustration: <CareIllustration />,
-    className: "md:col-span-4",
+    className: "lg:col-span-4",
   },
 ]
 
@@ -295,7 +295,7 @@ export default function HomePage() {
             title="Was wir für Sie übernehmen"
             text="Design, Entwicklung, die Grundlagen für Google und die Pflege danach. Alles aus einer Hand."
           />
-          <ul className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-6">
+          <ul className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6">
             {services.map((s, i) => (
               <FadeIn
                 key={s.title}
