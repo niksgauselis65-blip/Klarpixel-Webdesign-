@@ -4,6 +4,7 @@ import { ArrowRight, Mail, Phone, Plus } from "lucide-react"
 
 import { ContactForm } from "@/components/contact-form"
 import { HeroScene } from "@/components/home/hero-scene"
+import { PixelField } from "@/components/home/pixel-field"
 import { LighthouseScores } from "@/components/home/lighthouse-scores"
 import { SampleSite } from "@/components/home/sample-site"
 import {
@@ -177,6 +178,7 @@ export default function HomePage() {
         data-header-dark
         className="relative -mt-16 overflow-hidden bg-night pt-16 text-night-foreground"
       >
+        <PixelField />
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           <div className="relative z-10 pt-14 pb-8 sm:pt-20 lg:max-w-[34rem] lg:pt-24 lg:pb-16">
             <h1 className="text-[2.75rem] leading-[1.04] font-medium tracking-[-0.03em] sm:text-6xl lg:text-7xl">

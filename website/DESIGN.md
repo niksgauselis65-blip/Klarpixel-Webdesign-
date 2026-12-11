@@ -55,6 +55,9 @@ sie ist eine Kundenseite, kein Teil unserer Oberfläche.
 
 - Einmal, kurz, `cubic-bezier(0.22, 1, 0.36, 1)`; Einblenden mit leichter Unschärfe (Markenidee).
 - Keine Endlosschleifen, kein Blinken, keine Scroll-Effekte auf Layout. `prefers-reduced-motion` schaltet alles ab.
+- Einzige Ausnahme: das Pixelfeld hinter dem Hero. Ein feines Raster, über das langsam eine Welle blauer Pixel
+  läuft (12 s); unter der Maus wird es scharf. Hinter dem Text zurückgenommen, außerhalb des Bildes angehalten,
+  bei reduzierter Bewegung steht es still.
 
 ## Bewusst nicht
 
