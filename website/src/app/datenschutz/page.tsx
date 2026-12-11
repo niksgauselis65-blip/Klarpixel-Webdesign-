@@ -14,11 +14,13 @@ export const metadata: Metadata = {
 export default function DatenschutzPage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-      <h1 className="text-4xl font-semibold">Datenschutzerklärung</h1>
+      <h1 className="text-4xl font-medium tracking-[-0.03em]">
+        Datenschutzerklärung
+      </h1>
 
       <div className="mt-10 grid gap-8 leading-relaxed">
         <section>
-          <h2 className="text-xl font-semibold">Verantwortlicher</h2>
+          <h2 className="text-xl font-medium">Verantwortlicher</h2>
           <p className="mt-2">
             {siteConfig.legal.owner}, {siteConfig.name},{" "}
             {siteConfig.address.street}, {siteConfig.address.postalCode}{" "}
@@ -27,7 +29,7 @@ export default function DatenschutzPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold">Hinweis</h2>
+          <h2 className="text-xl font-medium">Hinweis</h2>
           <p className="mt-2 text-muted-foreground">
             Dieser Text ist ein Platzhalter und muss vor der Veröffentlichung
             durch eine vollständige Datenschutzerklärung ersetzt werden.

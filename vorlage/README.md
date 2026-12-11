@@ -21,6 +21,7 @@ cp .env.example .env.local
 
 Dann in dieser Reihenfolge anpassen:
 
+0. **`DESIGN.md`**: Gestaltung festlegen (Idee, Referenzen, Farben, Schrift), bevor gebaut wird
 1. **`src/config/site.ts`**: Name, Domain, Kontakt, Adresse, Rechtsangaben, Navigation
 2. **`src/app/globals.css`**: Markenfarben (`:root`), Radius; Kontrast prüfen
 3. **`src/app/layout.tsx`**: Schriften (`next/font`), `themeColor`

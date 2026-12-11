@@ -2,7 +2,8 @@
 
 Fester Technologie-Stack für alle Kundenwebseiten. Diese Regeln gelten für jedes neue Projekt.
 
-Neue Kundenprojekte starten aus der Vorlage in [`vorlage/`](./vorlage/README.md).
+Neue Kundenprojekte starten aus der Vorlage in [`vorlage/`](./vorlage/README.md). Vor dem Bauen wird dort `DESIGN.md` ausgefüllt;
+alle Seiten folgen ihr (Beispiel: [`website/DESIGN.md`](./website/DESIGN.md)).
 
 ## Stack
 

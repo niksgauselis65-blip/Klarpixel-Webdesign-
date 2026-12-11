@@ -1,0 +1,59 @@
+# Klarpixel – Design
+
+Verbindliche Gestaltungsregeln dieser Website. Neue Abschnitte und Unterseiten folgen dieser Datei.
+Die Werte stehen im Code in `src/app/globals.css` (Farben, Radius) und `src/app/layout.tsx` (Schriften).
+
+## Idee
+
+Aus Unschärfe wird Klarheit: ein abendliches Ladengeschäft aus Pixeln, Notizen zeigen, was die Website für
+den Betrieb tut. Ruhige Flächen, eine Signalfarbe, konkrete Beispiele statt Platzhalter.
+
+## Farben
+
+| Rolle          | Wert                  | Einsatz                                                   |
+| -------------- | --------------------- | --------------------------------------------------------- |
+| Nacht          | `#0B0D14`             | Alle dunklen Flächen: Hero, Qualität, Footer              |
+| Nacht, erhöht  | `#1A1E28`             | Zweiter Button und Fensterrahmen auf Nacht                |
+| Text auf Nacht | `#EEF0F5` / `#A3A9B8` | Überschriften / Fließtext auf Nacht                       |
+| Tinte          | `#12131A`             | Text auf Hell, Hauptbutton auf Hell                       |
+| Grau           | `#5F616B`             | Fließtext auf Hell (Kontrast AA)                          |
+| Fläche         | `#FFFFFF` / `#F5F6F8` | Seite / abgesetzte Abschnitte                             |
+| Linie          | `#E4E5EA`             | Trennlinien und Kartenränder                              |
+| Klarblau       | `#3D5AFE`             | **Nur Signal**: Nummern, Pixel-Knoten, Fokus, Fortschritt |
+
+Beispielfirma „Ihre Firma“ hat eigene Farben (`src/components/home/sample-brand.ts`) und wird nie mit
+Klarpixel-Farben gemischt.
+
+## Schrift
+
+- Geist 400 und 500 für alles; keine fetten Schnitte. Überschriften `tracking-[-0.03em]`, ohne Punkt am Ende.
+- Geist Mono 500 nur für Notizen, Labels und Nummern (11–12 px).
+- Größen: H1 44/60/72 px, H2 30/48 px, Fließtext 16–18 px, Zeilenhöhe 1,5–1,6.
+
+## Bausteine
+
+- **Hauptbutton**: auf Hell Tinte mit weißem Text, auf Nacht `#EEF0F5` mit dunklem Text. Nie blau.
+- **Nummer**: 24 px, Radius 6 px, Klarblau, Mono. Für Reihenfolgen (Klarheit, Ablauf, Kontakt).
+- **Notiz**: 24–28 px hoch, Radius 5 px, Mono; hell auf Nacht, dunkel auf Hell. Optional mit Linie und
+  blauem Pixel-Knoten (7 px).
+- **Karte / Fenster**: Radius 20 px (innen 14 px), 1 px Rand, kein großer Schatten.
+- **Listen**: Trennlinien statt Kästen (FAQ, Ablauf, Qualität, Fakten).
+
+## Raster und Abstand
+
+- Inhaltsbreite `max-w-6xl`, Seitenrand 16/24 px. Abstände im 4-px-Raster.
+- Abschnitte 96 px (mobil) / 128 px (ab `md`) vertikal.
+
+## Bewegung
+
+- Einmal, kurz, `cubic-bezier(0.22, 1, 0.36, 1)`; Einblenden mit leichter Unschärfe (Markenidee).
+- Keine Endlosschleifen, kein Blinken, keine Scroll-Effekte auf Layout. `prefers-reduced-motion` schaltet alles ab.
+
+## Bewusst nicht
+
+Farbverläufe, Leuchteffekte, Glas, Icons in Farbkreisen, graue Platzhalterbalken, Riesen-Schriftzüge,
+Laufbänder, Fake-Zahlen oder erfundene Kundenstimmen, Nachbau bekannter Marken.
+
+## Prüfen
+
+Bildschirmfotos bei 375, 768, 1280 und 1920 px; Lighthouse ≥ 95 in allen Kategorien, mobil und Desktop.

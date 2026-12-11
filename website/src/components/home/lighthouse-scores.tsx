@@ -22,7 +22,7 @@ export function LighthouseScores({ scores }: { scores: Score[] }) {
       {scores.map((s, i) => (
         <li key={s.label} className="flex flex-col items-center gap-3">
           <Ring value={s.value} start={inView} delay={i * 0.12} />
-          <span className="text-sm text-white/75">{s.label}</span>
+          <span className="text-sm text-white/70">{s.label}</span>
         </li>
       ))}
     </ul>
@@ -66,7 +66,7 @@ function Ring({
           r="44"
           fill="none"
           stroke="rgb(255 255 255 / 0.08)"
-          strokeWidth="7"
+          strokeWidth="5"
         />
         <m.circle
           cx="50"
@@ -74,12 +74,12 @@ function Ring({
           r="44"
           fill="none"
           stroke="#34d399"
-          strokeWidth="7"
+          strokeWidth="5"
           strokeLinecap="round"
           style={{ pathLength }}
         />
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center text-2xl font-semibold text-white tabular-nums sm:text-3xl">
+      <span className="absolute inset-0 flex items-center justify-center text-2xl font-medium text-white tabular-nums sm:text-3xl">
         <span className="sr-only">{value} von 100 Punkten</span>
         <m.span aria-hidden="true">{rounded}</m.span>
       </span>

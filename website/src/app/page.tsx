@@ -1,24 +1,10 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import {
-  Accessibility,
-  ArrowRight,
-  ChevronDown,
-  Code2,
-  Gauge,
-  LifeBuoy,
-  Mail,
-  Palette,
-  Phone,
-  Search,
-  ShieldCheck,
-  Smartphone,
-} from "lucide-react"
+import { ArrowRight, Mail, Phone, Plus } from "lucide-react"
 
 import { ContactForm } from "@/components/contact-form"
 import { HeroScene } from "@/components/home/hero-scene"
 import { LighthouseScores } from "@/components/home/lighthouse-scores"
-import { ProcessTimeline } from "@/components/home/process-timeline"
 import { SampleSite } from "@/components/home/sample-site"
 import {
   CareIllustration,
@@ -69,28 +55,24 @@ const principles = [
 
 const services = [
   {
-    icon: Palette,
     title: "Webdesign",
     text: "Ein Design, das zu Ihrem Unternehmen passt, statt einer Vorlage von der Stange. Farben, Schrift und Aufbau entstehen für Sie, klar strukturiert, damit Besucher sofort finden, was sie suchen.",
     illustration: <DesignIllustration />,
     className: "lg:col-span-4",
   },
   {
-    icon: Code2,
     title: "Entwicklung",
     text: "Moderne, saubere Technik ohne Baukasten-Ballast. Ihre Website lädt schnell und läuft stabil.",
     illustration: <MobileIllustration />,
     className: "lg:col-span-2",
   },
   {
-    icon: Search,
     title: "SEO-Grundlagen",
     text: "Struktur, Seitentitel, strukturierte Daten und Sitemap, damit Google Ihre Website versteht.",
     illustration: <SeoIllustration />,
     className: "lg:col-span-2",
   },
   {
-    icon: LifeBuoy,
     title: "Betreuung",
     text: "Auch nach dem Start bleiben wir ansprechbar: für Änderungen an Inhalten, technische Updates und neue Seiten. Ihre Website wächst mit Ihrem Unternehmen.",
     illustration: <CareIllustration />,
@@ -126,22 +108,18 @@ const scores = [
 
 const qualities = [
   {
-    icon: Gauge,
     title: "Schnell",
     text: "Jede Website wird mit Google Lighthouse geprüft. Unser Ziel: mindestens 95 von 100 Punkten.",
   },
   {
-    icon: Smartphone,
     title: "Mobil zuerst",
     text: "Gestaltet fürs Smartphone, wo die meisten Ihrer Besucher sind, getestet auf allen Bildschirmgrößen.",
   },
   {
-    icon: Accessibility,
     title: "Barrierearm",
     text: "Gute Kontraste, Tastaturbedienung und klare Struktur, damit alle Menschen Ihre Website nutzen können.",
   },
   {
-    icon: ShieldCheck,
     title: "Datenschutz",
     text: "Schriften werden selbst ausgeliefert, keine Tracker ohne Einwilligung. Impressum und Datenschutz gehören dazu.",
   },
@@ -272,12 +250,7 @@ export default function HomePage() {
           <ol className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
             {principles.map((p, i) => (
               <li key={p.title}>
-                <span
-                  aria-hidden="true"
-                  className="flex size-6 items-center justify-center rounded-[6px] bg-primary font-mono text-xs text-white"
-                >
-                  {i + 1}
-                </span>
+                <Num n={i + 1} />
                 <h3 className="mt-4 text-lg font-medium">{p.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">
                   {p.text}
@@ -303,16 +276,13 @@ export default function HomePage() {
                 delay={(i % 2) * 0.08}
                 className={s.className}
               >
-                <div className="flex h-full flex-col gap-8 rounded-3xl border bg-card p-7 sm:p-8">
+                <div className="flex h-full flex-col gap-8 rounded-[20px] border bg-card p-6 sm:p-7">
                   {s.illustration}
                   <div className="mt-auto">
-                    <div className="flex items-center gap-3">
-                      <span className="flex size-10 items-center justify-center rounded-xl bg-accent text-primary">
-                        <s.icon className="size-5" aria-hidden="true" />
-                      </span>
-                      <h3 className="text-xl font-semibold">{s.title}</h3>
-                    </div>
-                    <p className="mt-3 text-muted-foreground">{s.text}</p>
+                    <h3 className="text-xl font-medium">{s.title}</h3>
+                    <p className="mt-2 leading-relaxed text-muted-foreground">
+                      {s.text}
+                    </p>
                   </div>
                 </div>
               </FadeIn>
@@ -330,11 +300,26 @@ export default function HomePage() {
           title="In vier klaren Schritten online"
           text="Sie wissen jederzeit, wo Ihr Projekt steht und was als Nächstes passiert."
         />
-        <ProcessTimeline steps={steps} />
+        <ol className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, i) => (
+            <FadeIn
+              key={step.title}
+              as="li"
+              delay={i * 0.06}
+              className="border-t pt-6"
+            >
+              <Num n={i + 1} />
+              <h3 className="mt-5 text-lg font-medium">{step.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted-foreground">
+                {step.text}
+              </p>
+            </FadeIn>
+          ))}
+        </ol>
       </section>
 
       {/* ---------- Qualität ---------- */}
-      <section className="bg-ink text-white">
+      <section data-header-dark className="bg-ink text-white">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32">
           <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
             <SectionHeading
@@ -350,14 +335,17 @@ export default function HomePage() {
               </p>
             </FadeIn>
           </div>
-          <ul className="mt-20 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
-            {qualities.map((q) => (
+          <ul className="mt-20 grid border-t border-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            {qualities.map((q, i) => (
               <li
                 key={q.title}
-                className="bg-ink/95 p-7 transition-colors duration-300 hover:bg-[#1a1c26]"
+                className={cn(
+                  "pt-8 pr-6",
+                  i > 0 && "lg:border-l lg:border-white/10 lg:pl-8",
+                  i > 1 && "max-lg:pt-10"
+                )}
               >
-                <q.icon className="size-6 text-[#8b9cff]" aria-hidden="true" />
-                <h3 className="mt-5 text-lg font-semibold">{q.title}</h3>
+                <h3 className="text-lg font-medium">{q.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/70">
                   {q.text}
                 </p>
@@ -383,21 +371,21 @@ export default function HomePage() {
           {/* Natives <details>: funktioniert ohne JavaScript, die Browsersuche
               findet auch zugeklappte Antworten; `name` lässt immer nur eine
               Antwort offen. */}
-          <div className="grid gap-3">
+          <div className="border-t">
             {faqs.map((f) => (
               <details
                 key={f.q}
                 name="faq"
-                className="kp-details group rounded-2xl border bg-card px-6 transition-colors open:border-ink/20"
+                className="kp-details group border-b"
               >
-                <summary className="-mx-2 flex cursor-pointer list-none items-start justify-between gap-4 rounded-lg px-2 py-5 text-left text-base font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 rounded-md py-6 text-left text-lg font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <ChevronDown
+                  <Plus
                     aria-hidden="true"
-                    className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
+                    className="mt-1.5 size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-45"
                   />
                 </summary>
-                <p className="pb-5 text-base leading-relaxed text-muted-foreground">
+                <p className="pr-10 pb-6 leading-relaxed text-muted-foreground">
                   {f.a}
                 </p>
               </details>
@@ -421,9 +409,7 @@ export default function HomePage() {
                 "Sie erhalten ein verbindliches Angebot",
               ].map((t, i) => (
                 <li key={t} className="flex items-center gap-3">
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-background text-sm font-semibold text-primary shadow-sm">
-                    {i + 1}
-                  </span>
+                  <Num n={i + 1} />
                   {t}
                 </li>
               ))}
@@ -431,7 +417,7 @@ export default function HomePage() {
             <ContactLinks className="mt-10" />
           </div>
           <FadeIn>
-            <div className="rounded-3xl border bg-card p-6 shadow-[0_1px_2px_rgb(18_19_26/0.04),0_16px_40px_-24px_rgb(18_19_26/0.18)] sm:p-9">
+            <div className="rounded-[20px] border bg-card p-6 sm:p-9">
               <ContactForm />
             </div>
           </FadeIn>
@@ -479,7 +465,10 @@ function ContactLinks({ className }: { className?: string }) {
           href={`mailto:${siteConfig.contact.email}`}
           className="inline-flex items-center gap-2 break-all underline-offset-4 hover:underline"
         >
-          <Mail className="size-4 shrink-0 text-primary" aria-hidden="true" />
+          <Mail
+            className="size-4 shrink-0 text-muted-foreground"
+            aria-hidden="true"
+          />
           {siteConfig.contact.email}
         </a>
       </li>
@@ -488,10 +477,25 @@ function ContactLinks({ className }: { className?: string }) {
           href={`tel:${siteConfig.contact.phone}`}
           className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
         >
-          <Phone className="size-4 shrink-0 text-primary" aria-hidden="true" />
+          <Phone
+            className="size-4 shrink-0 text-muted-foreground"
+            aria-hidden="true"
+          />
           {siteConfig.contact.phoneDisplay}
         </a>
       </li>
     </ul>
+  )
+}
+
+/** Blaue Nummer: das Signal-Pixel der Marke, für Reihenfolgen. */
+function Num({ n }: { n: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="flex size-6 shrink-0 items-center justify-center rounded-[6px] bg-primary font-mono text-xs text-white"
+    >
+      {n}
+    </span>
   )
 }

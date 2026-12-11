@@ -1,6 +1,5 @@
 "use client"
 
-import { Check } from "lucide-react"
 import { type Variants } from "motion/react"
 import * as m from "motion/react-m"
 
@@ -149,40 +148,39 @@ export function MobileIllustration() {
   )
 }
 
+/* Ein Google-Treffer der Beispielfirma, beschriftet mit dem, was wir dafür
+   einrichten. Gleiche Notizen wie im Hero. */
 export function SeoIllustration() {
   return (
-    <Stage className="grid gap-3">
-      <m.div
-        variants={item}
-        className="rounded-2xl border bg-background p-4 shadow-sm"
-      >
-        <div className="flex items-center gap-2">
-          <span className="grid size-6 grid-cols-2 gap-0.5 rounded-full bg-muted p-1">
-            <span className="rounded-[2px] bg-ink/30" />
-            <span className="rounded-[2px] bg-ink/60" />
-            <span className="rounded-[2px] bg-ink/60" />
-            <span className="rounded-[2px] bg-primary" />
-          </span>
+    <Stage className="rounded-2xl border bg-muted/60 p-4 sm:p-5">
+      <m.div variants={item} className="rounded-xl border bg-background p-4">
+        <div className="flex items-center gap-2.5">
+          <span
+            className="size-6 rounded-full border border-black/5"
+            style={{ backgroundColor: SAMPLE.brand }}
+          />
           <span className="text-xs leading-tight">
             <span className="block font-medium">Ihre Firma</span>
-            <span className="text-muted-foreground">ihre-firma.de</span>
+            <span className="text-muted-foreground">
+              ihre-firma.de › badsanierung
+            </span>
           </span>
         </div>
-        <p className="mt-2 text-[15px] font-medium text-[#1a0dab]">
-          Ihre Leistung in Ihrer Stadt | Ihre Firma
+        <p className="mt-2.5 text-[15px] leading-snug text-[#1a0dab]">
+          Badsanierung in Greven | Ihre Firma
         </p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Klare Beschreibung, die zum Klicken einlädt …
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+          Meisterbetrieb für Bäder aus einer Hand: Beratung vor Ort, fester
+          Ansprechpartner, saubere Übergabe.
         </p>
       </m.div>
-      <div className="flex flex-wrap gap-2">
-        {["Sitemap", "Strukturierte Daten", "Meta-Tags"].map((t) => (
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {["Seitentitel", "Beschreibung", "Strukturierte Daten"].map((t) => (
           <m.span
             key={t}
             variants={item}
-            className="inline-flex items-center gap-1 rounded-full bg-[#e9fbf1] px-2.5 py-1 text-xs font-medium text-[#0a7c42]"
+            className="flex h-6 items-center rounded-[5px] bg-ink px-2 font-mono text-[11px] text-white"
           >
-            <Check className="size-3" />
             {t}
           </m.span>
         ))}
@@ -191,35 +189,28 @@ export function SeoIllustration() {
   )
 }
 
+/* Betreuung als kurzer Nachrichtenwechsel: eine Bitte, eine Erledigung. */
 export function CareIllustration() {
-  const tasks = [
-    "Inhalte aktualisiert",
-    "Updates eingespielt",
-    "Neue Seite online",
-  ]
   return (
-    <Stage className="grid gap-2.5">
-      {tasks.map((t) => (
-        <m.div
-          key={t}
-          variants={item}
-          className="flex items-center gap-3 rounded-xl border bg-background px-4 py-3 text-sm shadow-sm"
-        >
-          <m.span
-            variants={{
-              hidden: { scale: 0 },
-              show: {
-                scale: 1,
-                transition: { type: "spring", stiffness: 500, damping: 20 },
-              },
-            }}
-            className="flex size-5 items-center justify-center rounded-full bg-primary text-white"
-          >
-            <Check className="size-3" strokeWidth={3} />
-          </m.span>
-          {t}
-        </m.div>
-      ))}
+    <Stage className="grid min-h-56 flex-1 content-center gap-4 rounded-2xl border bg-muted/60 p-5 sm:p-8">
+      <m.p
+        variants={item}
+        className="max-w-sm justify-self-start rounded-2xl rounded-bl-md border bg-background px-4 py-3 text-[15px] leading-snug"
+      >
+        <span className="mb-1 block font-mono text-[11px] text-muted-foreground">
+          Ihre Firma
+        </span>
+        Können Sie unsere Öffnungszeiten über Weihnachten anpassen?
+      </m.p>
+      <m.p
+        variants={item}
+        className="max-w-sm justify-self-end rounded-2xl rounded-br-md bg-ink px-4 py-3 text-[15px] leading-snug text-white"
+      >
+        <span className="mb-1 block font-mono text-[11px] text-white/60">
+          Klarpixel
+        </span>
+        Erledigt, ist online.
+      </m.p>
     </Stage>
   )
 }

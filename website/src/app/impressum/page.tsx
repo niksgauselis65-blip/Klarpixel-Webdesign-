@@ -14,11 +14,11 @@ export default function ImpressumPage() {
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-      <h1 className="text-4xl font-semibold">Impressum</h1>
+      <h1 className="text-4xl font-medium tracking-[-0.03em]">Impressum</h1>
 
       <div className="mt-10 grid gap-8 leading-relaxed">
         <section>
-          <h2 className="text-xl font-semibold">Angaben gemäß § 5 DDG</h2>
+          <h2 className="text-xl font-medium">Angaben gemäß § 5 DDG</h2>
           <p className="mt-2">
             {legal.owner}
             <br />
@@ -31,7 +31,7 @@ export default function ImpressumPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold">Kontakt</h2>
+          <h2 className="text-xl font-medium">Kontakt</h2>
           <p className="mt-2">
             Telefon: <a href={`tel:${contact.phone}`}>{contact.phoneDisplay}</a>
             <br />
@@ -40,12 +40,12 @@ export default function ImpressumPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold">Registereintrag</h2>
+          <h2 className="text-xl font-medium">Registereintrag</h2>
           <p className="mt-2">{legal.register}</p>
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold">Umsatzsteuer-ID</h2>
+          <h2 className="text-xl font-medium">Umsatzsteuer-ID</h2>
           <p className="mt-2">
             Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: {legal.vatId}
           </p>
