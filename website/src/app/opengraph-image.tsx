@@ -13,7 +13,7 @@ const geistSemiBold = await readFile(
 )
 
 const INK = "#12131a"
-const ACCENT = "#3d5afe"
+const ACCENT = "#d6246e"
 const STEPS = [0.12, 0.22, 0.38, 0.22, 0.45, 0.7, 0.38, 0.7, 1]
 
 export default function OpengraphImage() {
@@ -32,7 +32,7 @@ export default function OpengraphImage() {
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", maxWidth: 600 }}>
-        <div style={{ fontSize: 30, color: "#8b9cff", letterSpacing: 6 }}>
+        <div style={{ fontSize: 30, color: "#ec5f97", letterSpacing: 6 }}>
           KLARPIXEL WEBDESIGN
         </div>
         <div

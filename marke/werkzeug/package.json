@@ -3,9 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs .."
+    "build": "node build.mjs .. && node markenblatt.mjs"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "geist": "^1.9.2",
     "opentype.js": "^2.0.0",
     "png-to-ico": "^3.0.2",

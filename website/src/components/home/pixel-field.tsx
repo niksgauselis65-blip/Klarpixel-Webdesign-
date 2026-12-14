@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react"
 
 /* Hintergrund des Heros: ein feines Pixelraster. Eine langsame Welle
-   schaltet einzelne Pixel blau ein, als würde die Seite gerade aufgebaut;
+   schaltet einzelne Pixel pink ein, als würde die Seite gerade aufgebaut;
    unter dem Mauszeiger wird das Raster scharf (Markenidee: aus Unschärfe
    wird Klarheit). Nur CSS-Animationen auf transform/opacity, kein Canvas.
    Positionen sind fest erzeugt, damit Server- und Browser-HTML gleich sind. */

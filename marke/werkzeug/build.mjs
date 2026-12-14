@@ -15,7 +15,7 @@ const medium = opentype.parse(readFileSync(`${FONT_DIR}/Geist-Medium.ttf`).buffe
 
 const INK = "#12131a"
 const WHITE = "#ffffff"
-const ACCENT = "#3d5afe"
+const ACCENT = "#d6246e"
 
 // Helligkeitsverlauf: von unscharf (oben links) zu klar (unten rechts).
 const STEPS = [

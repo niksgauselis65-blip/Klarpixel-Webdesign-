@@ -8,7 +8,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Klarpixel: Hauptbutton in Tinte, Blau bleibt Signalfarbe
+        // Klarpixel: Hauptbutton in Tinte, Pink bleibt Signalfarbe
         default: "bg-foreground text-background hover:bg-foreground/85",
         destructive:
           "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",

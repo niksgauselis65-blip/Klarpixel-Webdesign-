@@ -111,7 +111,7 @@ const drawScene = ({ COLS, ROWS, CELL }) => {
 
   // Markise über dem Schaufenster, gestreift
   for (let i = 0; i < 9; i++) {
-    rect(54 + i * 4, 61, 4, 4, i % 2 ? "#e6e9f2" : "#4a66ff")
+    rect(54 + i * 4, 61, 4, 4, i % 2 ? "#e6e9f2" : "#d6246e")
   }
   // Schaufenster mit warmem Licht
   const shop = g.createLinearGradient(0, u(66), 0, u(83))

@@ -53,7 +53,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* Klarpixel-Marke: Tinte #12131A, Nacht #0B0D14, Klarblau #3D5AFE (5,1:1 auf
+/* Klarpixel-Marke: Tinte #12131A, Nacht #0B0D14, Signalpink #D6246E (4,8:1 auf
    Weiß). Regeln und Begründungen: DESIGN.md */
 :root {
   --radius: 0.75rem;
@@ -63,7 +63,7 @@
   --card-foreground: #12131a;
   --popover: #ffffff;
   --popover-foreground: #12131a;
-  --primary: #3d5afe;
+  --primary: #d6246e;
   --primary-foreground: #ffffff;
   --secondary: #f3f4f7;
   --secondary-foreground: #12131a;
@@ -74,7 +74,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: #e4e5ea;
   --input: #dcdde3;
-  --ring: #3d5afe;
+  --ring: #d6246e;
   /* Dunkle Flächen (Hero, Qualität, Footer) teilen sich einen Ton */
   --ink: #0b0d14;
   /* Dunkler Hero: Abendhimmel, gleiche Tinte, leicht ins Blau */
@@ -107,7 +107,7 @@
   --card-foreground: #eef0f5;
   --popover: #141823;
   --popover-foreground: #eef0f5;
-  --primary: #3d5afe;
+  --primary: #d6246e;
   --primary-foreground: #ffffff;
   --secondary: #1a1e28;
   --secondary-foreground: #eef0f5;
@@ -118,7 +118,7 @@
   --destructive: #ff6b6b;
   --border: #222734;
   --input: #2c3242;
-  --ring: #6b7fff;
+  --ring: #ec5f97;
 }
 
 @layer base {

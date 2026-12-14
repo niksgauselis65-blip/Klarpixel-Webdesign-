@@ -493,7 +493,7 @@ function ContactLinks({ className }: { className?: string }) {
   )
 }
 
-/** Blaue Nummer: das Signal-Pixel der Marke, für Reihenfolgen. */
+/** Pinke Nummer: das Signal-Pixel der Marke, für Reihenfolgen. */
 function Num({ n }: { n: number }) {
   return (
     <span

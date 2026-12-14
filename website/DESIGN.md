@@ -19,7 +19,7 @@ den Betrieb tut. Ruhige Flächen, eine Signalfarbe, konkrete Beispiele statt Pla
 | Grau           | `#5F616B`             | Fließtext auf Hell (Kontrast AA)                          |
 | Fläche         | `#FFFFFF` / `#F5F6F8` | Seite / abgesetzte Abschnitte                             |
 | Linie          | `#E4E5EA`             | Trennlinien und Kartenränder                              |
-| Klarblau       | `#3D5AFE`             | **Nur Signal**: Nummern, Pixel-Knoten, Fokus, Fortschritt |
+| Signalpink     | `#D6246E`             | **Nur Signal**: Nummern, Pixel-Knoten, Fokus, Fortschritt |
 
 Beispielfirma „Ihre Firma“ hat eigene Farben (`src/components/home/sample-brand.ts`) und wird nie mit
 Klarpixel-Farben gemischt.
@@ -39,10 +39,10 @@ sie ist eine Kundenseite, kein Teil unserer Oberfläche.
 
 ## Bausteine
 
-- **Hauptbutton**: auf Hell Tinte mit weißem Text, auf Nacht `#EEF0F5` mit dunklem Text. Nie blau.
-- **Nummer**: 24 px, Radius 6 px, Klarblau, Mono. Für Reihenfolgen (Klarheit, Ablauf, Kontakt).
+- **Hauptbutton**: auf Hell Tinte mit weißem Text, auf Nacht `#EEF0F5` mit dunklem Text. Nie pink.
+- **Nummer**: 24 px, Radius 6 px, Signalpink mit weißer Ziffer (4,8:1), Mono. Für Reihenfolgen (Klarheit, Ablauf, Kontakt).
 - **Notiz**: 24–28 px hoch, Radius 5 px, Mono; hell auf Nacht, dunkel auf Hell. Optional mit Linie und
-  blauem Pixel-Knoten (7 px).
+  pinkem Pixel-Knoten (7 px).
 - **Karte / Fenster**: Radius 20 px (innen 14 px), 1 px Rand, kein großer Schatten.
 - **Listen**: Trennlinien statt Kästen (FAQ, Ablauf, Qualität, Fakten).
 
@@ -55,7 +55,7 @@ sie ist eine Kundenseite, kein Teil unserer Oberfläche.
 
 - Einmal, kurz, `cubic-bezier(0.22, 1, 0.36, 1)`; Einblenden mit leichter Unschärfe (Markenidee).
 - Keine Endlosschleifen, kein Blinken, keine Scroll-Effekte auf Layout. `prefers-reduced-motion` schaltet alles ab.
-- Einzige Ausnahme: das Pixelfeld hinter dem Hero. Ein feines Raster, über das langsam eine Welle blauer Pixel
+- Einzige Ausnahme: das Pixelfeld hinter dem Hero. Ein feines Raster, über das langsam eine Welle pinker Pixel
   läuft (12 s); unter der Maus wird es scharf. Hinter dem Text zurückgenommen, außerhalb des Bildes angehalten,
   bei reduzierter Bewegung steht es still.
 
