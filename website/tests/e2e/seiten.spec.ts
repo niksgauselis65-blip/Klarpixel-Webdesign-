@@ -9,6 +9,7 @@ const pages = [
   "/leistungen/betreuung",
   "/ablauf",
   "/faq",
+  "/ueber-mich",
   "/kontakt",
   "/impressum",
   "/datenschutz",

@@ -52,7 +52,7 @@ sie ist eine Kundenseite, kein Teil unserer Oberfläche.
 ## Seiten
 
 Startseite (Überblick, verlinkt weiter) · Leistungen mit je einer Seite pro Leistung (`src/config/services.ts`) ·
-Ablauf · FAQ · Kontakt · Impressum · Datenschutz. Gemeinsame Texte in `src/config/content.ts`, Bausteine in
+Ablauf · FAQ · Über mich (nur echte Angaben, nichts Erfundenes) · Kontakt · Impressum · Datenschutz. Gemeinsame Texte in `src/config/content.ts`, Bausteine in
 `src/components/sections.tsx`. Neue Seite: in `sitemap.ts` und im Test `seiten.spec.ts` eintragen.
 
 ## Raster und Abstand

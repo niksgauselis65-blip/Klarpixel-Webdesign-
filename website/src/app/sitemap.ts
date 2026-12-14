@@ -11,6 +11,7 @@ const routes = [
   ...services.map((s) => ({ path: `/leistungen/${s.slug}`, priority: 0.8 })),
   { path: "/ablauf", priority: 0.6 },
   { path: "/faq", priority: 0.6 },
+  { path: "/ueber-mich", priority: 0.6 },
   { path: "/kontakt", priority: 0.8 },
   { path: "/impressum", priority: 0.2 },
   { path: "/datenschutz", priority: 0.2 },

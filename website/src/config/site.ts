@@ -43,6 +43,7 @@ export const siteConfig = {
     { label: "Leistungen", href: "/leistungen" },
     { label: "Ablauf", href: "/ablauf" },
     { label: "FAQ", href: "/faq" },
+    { label: "Über mich", href: "/ueber-mich" },
     { label: "Kontakt", href: "/kontakt" },
   ],
   legalNav: [
