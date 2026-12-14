@@ -21,7 +21,7 @@ export default function KontaktPage() {
       <PageHero
         crumbs={[{ label: "Kontakt", href: "/kontakt" }]}
         title="Lassen Sie uns über Ihr Projekt sprechen"
-        lead="Erzählen Sie kurz von Ihrem Vorhaben. Wir melden uns und vereinbaren ein unverbindliches Erstgespräch."
+        lead="Erzählen Sie kurz von Ihrem Vorhaben. Ich melde mich und wir vereinbaren ein unverbindliches Erstgespräch."
       />
 
       <section className="bg-muted">
@@ -32,7 +32,7 @@ export default function KontaktPage() {
             </h2>
             <ol className="mt-6 grid gap-4">
               {[
-                "Sie schreiben uns, worum es geht",
+                "Sie schreiben mir, worum es geht",
                 "Wir vereinbaren ein kostenloses Erstgespräch",
                 "Sie erhalten ein verbindliches Angebot",
               ].map((t, i) => (

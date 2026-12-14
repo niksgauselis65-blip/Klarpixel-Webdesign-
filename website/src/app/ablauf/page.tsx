@@ -69,8 +69,8 @@ export default function AblaufPage() {
       <section className="border-t bg-muted">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32">
           <SectionHeading
-            title="Was wir von Ihnen brauchen"
-            text="Weniger, als Sie vielleicht denken. Was wann gebraucht wird, sagen wir Ihnen rechtzeitig."
+            title="Was ich von Ihnen brauche"
+            text="Weniger, als Sie vielleicht denken. Was wann gebraucht wird, sage ich Ihnen rechtzeitig."
           />
           <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {needs.map((n, i) => (

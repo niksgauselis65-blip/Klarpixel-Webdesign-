@@ -55,6 +55,9 @@ Startseite (Überblick, verlinkt weiter) · Leistungen mit je einer Seite pro Le
 Ablauf · FAQ · Über mich (nur echte Angaben, nichts Erfundenes) · Kontakt · Impressum · Datenschutz. Gemeinsame Texte in `src/config/content.ts`, Bausteine in
 `src/components/sections.tsx`. Neue Seite: in `sitemap.ts` und im Test `seiten.spec.ts` eintragen.
 
+Ansprache: Klarpixel spricht in der Ich-Form (eine Person), Besucher werden gesiezt. „Wir“ nur, wo beide Seiten
+gemeint sind („Wir vereinbaren ein Erstgespräch“, „Lernen wir uns kennen“).
+
 ## Raster und Abstand
 
 - Inhaltsbreite `max-w-6xl`, Seitenrand 16/24 px. Abstände im 4-px-Raster.

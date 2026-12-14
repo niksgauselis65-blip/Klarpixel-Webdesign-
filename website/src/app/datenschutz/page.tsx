@@ -54,13 +54,13 @@ export default function DatenschutzPage() {
               Tracking- oder Werbedienste.
             </li>
             <li>
-              Schriften und alle anderen Dateien werden von unserem eigenen
+              Schriften und alle anderen Dateien werden von meinem eigenen
               Server ausgeliefert. Es werden keine Inhalte von Google Fonts,
               YouTube, Karten- oder Social-Media-Diensten geladen.
             </li>
             <li>
-              Personenbezogene Daten verarbeiten wir nur, wenn Sie die Seite
-              aufrufen (Server-Protokolle) oder uns kontaktieren.
+              Personenbezogene Daten verarbeite ich nur, wenn Sie die Seite
+              aufrufen (Server-Protokolle) oder mich kontaktieren.
             </li>
           </ul>
         </section>
@@ -93,7 +93,7 @@ export default function DatenschutzPage() {
           <p>
             Diese Daten sind nötig, um die Website auszuliefern und ihre
             Sicherheit und Stabilität zu gewährleisten, etwa um Angriffe zu
-            erkennen. Rechtsgrundlage ist unser berechtigtes Interesse nach Art.
+            erkennen. Rechtsgrundlage ist mein berechtigtes Interesse nach Art.
             6 Abs. 1 lit. f DSGVO. Die Protokolle werden nach spätestens 14
             Tagen gelöscht, sofern sie nicht zur Aufklärung eines konkreten
             Vorfalls länger benötigt werden. Eine Zusammenführung mit anderen
@@ -104,33 +104,32 @@ export default function DatenschutzPage() {
         <section>
           <h2>4. Kontaktformular, E-Mail und Telefon</h2>
           <p>
-            Wenn Sie uns über das Kontaktformular schreiben, verarbeiten wir
+            Wenn Sie mir über das Kontaktformular schreiben, verarbeite ich
             Ihren Namen, Ihre E-Mail-Adresse, Ihre Nachricht und, falls
-            angegeben, Ihre Telefonnummer. Schreiben Sie uns eine E-Mail oder
-            rufen Sie an, verarbeiten wir die Angaben, die Sie uns dabei
+            angegeben, Ihre Telefonnummer. Schreiben Sie mir eine E-Mail oder
+            rufen Sie an, verarbeite ich die Angaben, die Sie mir dabei
             mitteilen.
           </p>
           <p>
-            Wir nutzen diese Daten ausschließlich, um Ihre Anfrage zu
-            beantworten und gegebenenfalls ein Angebot zu erstellen.
-            Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage
-            auf einen Vertrag zielt, sonst unser berechtigtes Interesse an der
-            Beantwortung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO). Für das
-            Kontaktformular holen wir zusätzlich Ihre Einwilligung ein (Art. 6
-            Abs. 1 lit. a DSGVO), die Sie jederzeit mit Wirkung für die Zukunft
-            widerrufen können.
+            Ich nutze diese Daten ausschließlich, um Ihre Anfrage zu beantworten
+            und gegebenenfalls ein Angebot zu erstellen. Rechtsgrundlage ist
+            Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage auf einen Vertrag
+            zielt, sonst mein berechtigtes Interesse an der Beantwortung von
+            Anfragen (Art. 6 Abs. 1 lit. f DSGVO). Für das Kontaktformular hole
+            ich zusätzlich Ihre Einwilligung ein (Art. 6 Abs. 1 lit. a DSGVO),
+            die Sie jederzeit mit Wirkung für die Zukunft widerrufen können.
           </p>
           <p>
             Ihre Angaben sind freiwillig. Ohne Name, E-Mail-Adresse und
-            Nachricht können wir Ihre Anfrage über das Formular jedoch nicht
+            Nachricht kann ich Ihre Anfrage über das Formular jedoch nicht
             bearbeiten.
           </p>
 
           <h3>Versand des Formulars</h3>
           <p>
-            Damit Ihre Nachricht uns erreicht, wird sie über den E-Mail-Dienst{" "}
+            Damit Ihre Nachricht mich erreicht, wird sie über den E-Mail-Dienst{" "}
             {legal.emailService.name} ({legal.emailService.address}) versendet.
-            Der Anbieter verarbeitet die Daten in unserem Auftrag auf Grundlage
+            Der Anbieter verarbeitet die Daten in meinem Auftrag auf Grundlage
             eines Vertrags nach Art. 28 DSGVO. Dabei können Daten in die USA
             übermittelt werden. Die Übermittlung stützt sich auf das EU-US Data
             Privacy Framework (Art. 45 DSGVO), soweit der Anbieter zertifiziert
@@ -140,7 +139,7 @@ export default function DatenschutzPage() {
 
           <h3>E-Mail-Postfach</h3>
           <p>
-            Anfragen per Formular und E-Mail gehen in unser Postfach bei Gmail.
+            Anfragen per Formular und E-Mail gehen in mein Postfach bei Gmail.
             Anbieter ist {legal.mailbox.name}, {legal.mailbox.address}. Google
             kann Daten auch in den USA verarbeiten; die Übermittlung stützt sich
             auf das EU-US Data Privacy Framework und die
@@ -149,9 +148,9 @@ export default function DatenschutzPage() {
 
           <h3>Speicherdauer</h3>
           <p>
-            Wir löschen Ihre Anfrage, sobald sie abschließend bearbeitet ist und
+            Ich lösche Ihre Anfrage, sobald sie abschließend bearbeitet ist und
             keine Rückfragen mehr zu erwarten sind, spätestens nach zwei Jahren.
-            Kommt ein Auftrag zustande, bewahren wir geschäftliche Unterlagen so
+            Kommt ein Auftrag zustande, bewahre ich geschäftliche Unterlagen so
             lange auf, wie es das Handels- und Steuerrecht verlangt (in der
             Regel sechs bis zehn Jahre).
           </p>
@@ -161,9 +160,9 @@ export default function DatenschutzPage() {
           <h2>5. Farbschema (hell oder dunkel)</h2>
           <p>
             Wählen Sie über den Schalter im Kopfbereich ein helles oder dunkles
-            Farbschema, speichern wir diese Wahl im lokalen Speicher Ihres
+            Farbschema, speichere ich diese Wahl im lokalen Speicher Ihres
             Browsers (localStorage), damit sie beim nächsten Besuch erhalten
-            bleibt. Die Angabe verlässt Ihr Gerät nicht und wird nicht an uns
+            bleibt. Die Angabe verlässt Ihr Gerät nicht und wird nicht an mich
             übermittelt. Das Speichern ist für diese von Ihnen gewünschte
             Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie
             können die Angabe jederzeit über die Einstellungen Ihres Browsers
@@ -195,8 +194,8 @@ export default function DatenschutzPage() {
             </li>
           </ul>
           <p>
-            <strong>Widerspruchsrecht:</strong> Verarbeiten wir Daten auf
-            Grundlage unseres berechtigten Interesses (Art. 6 Abs. 1 lit. f
+            <strong>Widerspruchsrecht:</strong> Verarbeite ich Daten auf
+            Grundlage meines berechtigten Interesses (Art. 6 Abs. 1 lit. f
             DSGVO), können Sie dem aus Gründen, die sich aus Ihrer besonderen
             Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).
           </p>
@@ -207,7 +206,7 @@ export default function DatenschutzPage() {
           <p>
             Sie haben außerdem das Recht, sich bei einer
             Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO).
-            Zuständig für uns ist die Landesbeauftragte für Datenschutz und
+            Zuständig für mich ist die Landesbeauftragte für Datenschutz und
             Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4,
             40213 Düsseldorf.
           </p>
@@ -216,7 +215,7 @@ export default function DatenschutzPage() {
         <section>
           <h2>8. Keine automatisierten Entscheidungen</h2>
           <p>
-            Wir treffen keine Entscheidungen, die ausschließlich auf einer
+            Ich treffe keine Entscheidungen, die ausschließlich auf einer
             automatisierten Verarbeitung einschließlich Profiling beruhen (Art.
             22 DSGVO).
           </p>
@@ -225,7 +224,7 @@ export default function DatenschutzPage() {
         <section>
           <h2>9. Änderungen</h2>
           <p>
-            Wir passen diese Datenschutzerklärung an, wenn sich die Website oder
+            Ich passe diese Datenschutzerklärung an, wenn sich die Website oder
             die rechtlichen Vorgaben ändern. Es gilt die jeweils aktuelle
             Fassung auf {url.replace(/^https?:\/\//, "")}/datenschutz.
           </p>

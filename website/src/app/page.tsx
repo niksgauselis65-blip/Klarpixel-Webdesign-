@@ -80,7 +80,7 @@ export default function HomePage() {
               Webdesign aus Greven, das Kunden bringt
             </h1>
             <p className="mt-6 max-w-[32rem] text-lg leading-relaxed text-night-muted sm:text-xl">
-              Wir gestalten und entwickeln individuelle Websites für kleine und
+              Ich gestalte und entwickle individuelle Websites für kleine und
               mittlere Unternehmen im Münsterland: ohne Baukasten, mobil
               optimiert und so gebaut, dass Google sie versteht.
             </p>
@@ -129,7 +129,7 @@ export default function HomePage() {
       <section className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 md:py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-20">
         <SectionHeading
           title="Aus Unschärfe wird Klarheit"
-          text="Viele Websites sagen zu viel auf einmal. Wir räumen auf, bis klar ist, was Sie anbieten und wie man Sie erreicht. Darauf achten wir bei jeder Seite."
+          text="Viele Websites sagen zu viel auf einmal. Ich räume auf, bis klar ist, was Sie anbieten und wie man Sie erreicht. Darauf achte ich bei jeder Seite."
         />
         <FadeIn>
           <ol className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
@@ -150,7 +150,7 @@ export default function HomePage() {
       <section className="border-t bg-muted">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32">
           <SectionHeading
-            title="Was wir für Sie übernehmen"
+            title="Was ich für Sie übernehme"
             text="Design, Entwicklung, die Grundlagen für Google und die Pflege danach. Alles aus einer Hand."
           />
           <div className="mt-14">
@@ -194,7 +194,7 @@ export default function HomePage() {
           <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
             <SectionHeading
               title="Messbar schnell, nicht nur schön"
-              text="Diese Website erreicht in Google Lighthouse am Desktop die volle Punktzahl in allen vier Kategorien, auf dem Smartphone Spitzenwerte. Denselben Anspruch haben wir an jede Website, die wir bauen."
+              text="Diese Website erreicht in Google Lighthouse am Desktop die volle Punktzahl in allen vier Kategorien, auf dem Smartphone Spitzenwerte. Denselben Anspruch habe ich an jede Website, die ich baue."
               dark
             />
             <FadeIn>

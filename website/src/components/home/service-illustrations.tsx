@@ -148,8 +148,8 @@ export function MobileIllustration() {
   )
 }
 
-/* Ein Google-Treffer der Beispielfirma, beschriftet mit dem, was wir dafür
-   einrichten. Gleiche Notizen wie im Hero. */
+/* Ein Google-Treffer der Beispielfirma, beschriftet mit dem, was ich dafür
+   einrichte. Gleiche Notizen wie im Hero. */
 export function SeoIllustration() {
   return (
     <Stage className="rounded-2xl border bg-muted/60 p-4 sm:p-5">

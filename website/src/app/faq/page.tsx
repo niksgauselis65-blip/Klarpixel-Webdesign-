@@ -34,7 +34,7 @@ export default function FaqPage() {
       <PageHero
         crumbs={[{ label: "FAQ", href: "/faq" }]}
         title="Häufige Fragen"
-        lead="Kosten, Dauer, Technik und Google: die Antworten auf die Fragen, die uns am häufigsten gestellt werden."
+        lead="Kosten, Dauer, Technik und Google: die Antworten auf die Fragen, die mir am häufigsten gestellt werden."
       />
 
       <section className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:py-32 lg:gap-20">
@@ -44,7 +44,7 @@ export default function FaqPage() {
         <aside className="md:sticky md:top-28 md:self-start">
           <h2 className="text-xl font-medium">Ihre Frage ist nicht dabei?</h2>
           <p className="mt-2 leading-relaxed text-muted-foreground">
-            Rufen Sie an oder schreiben Sie uns. Wir antworten persönlich.
+            Rufen Sie an oder schreiben Sie mir. Ich antworte persönlich.
           </p>
           <ContactLinks className="mt-6" />
         </aside>

@@ -78,7 +78,7 @@ test.describe("ohne JavaScript", () => {
     await page.goto("/")
     for (const name of [
       "Aus Unschärfe wird Klarheit",
-      "Was wir für Sie übernehmen",
+      "Was ich für Sie übernehme",
       "In vier klaren Schritten online",
       "Lassen Sie uns über Ihr Projekt sprechen",
     ]) {

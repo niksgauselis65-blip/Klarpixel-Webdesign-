@@ -53,7 +53,7 @@ export async function sendContactMessage(
     console.error("Kontaktformular: Versand fehlgeschlagen", error)
     return {
       ok: false,
-      message: `Die Nachricht konnte nicht gesendet werden. Bitte schreiben Sie uns direkt an ${siteConfig.contact.email}.`,
+      message: `Die Nachricht konnte nicht gesendet werden. Bitte schreiben Sie mir direkt an ${siteConfig.contact.email}.`,
     }
   }
 }

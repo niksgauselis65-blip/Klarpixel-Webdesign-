@@ -34,7 +34,7 @@ export default function LeistungenPage() {
       <section className="bg-muted">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32">
           <SectionHeading
-            title="Was wir für Sie übernehmen"
+            title="Was ich für Sie übernehme"
             text="Jede Leistung hat eine eigene Seite mit allen Details."
           />
           <div className="mt-14">
@@ -46,7 +46,7 @@ export default function LeistungenPage() {
       <section className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32">
         <SectionHeading
           title="In jeder Website enthalten"
-          text="Diese Punkte sind kein Zusatzpaket, sondern unser Anspruch an jede Website."
+          text="Diese Punkte sind kein Zusatzpaket, sondern mein Anspruch an jede Website."
         />
         <ul className="mt-14 grid border-t sm:grid-cols-2 lg:grid-cols-4">
           {qualities.map((q, i) => (

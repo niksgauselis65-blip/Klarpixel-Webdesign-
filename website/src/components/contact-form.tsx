@@ -66,7 +66,7 @@ export function ContactForm() {
         <CircleCheck className="size-8 text-primary" aria-hidden="true" />
         <p className="text-lg font-medium">Vielen Dank für Ihre Nachricht!</p>
         <p className="text-muted-foreground">
-          Wir melden uns so schnell wie möglich bei Ihnen.
+          Ich melde mich so schnell wie möglich bei Ihnen.
         </p>
         <Button variant="outline" onClick={() => setStatus("idle")}>
           Weitere Nachricht senden

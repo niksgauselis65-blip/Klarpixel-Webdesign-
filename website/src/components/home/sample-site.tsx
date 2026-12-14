@@ -3,8 +3,8 @@ import { ArrowRight, Check, Lock } from "lucide-react"
 import { SAMPLE } from "@/components/home/sample-brand"
 import { cn } from "@/lib/utils"
 
-/* Beispiel-Website eines Handwerksbetriebs im Browserfenster: das, was wir
-   liefern. Eigene Farben zeigen, dass jede Kundenseite ihr eigenes Design
+/* Beispiel-Website eines Handwerksbetriebs im Browserfenster: das, was ich
+   liefere. Eigene Farben zeigen, dass jede Kundenseite ihr eigenes Design
    bekommt. Die Nummern verweisen auf „Aus Unschärfe wird Klarheit“ darunter,
    wo dieselben Punkte als Text stehen. Daher hier für Screenreader
    ausgeblendet. */

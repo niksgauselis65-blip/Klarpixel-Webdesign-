@@ -3,7 +3,7 @@
 export const steps = [
   {
     title: "Kennenlernen",
-    text: "Im Erstgespräch klären wir Ziele, Zielgruppe und Umfang. Danach erhalten Sie ein verbindliches Angebot.",
+    text: "Im Erstgespräch klären wir gemeinsam Ziele, Zielgruppe und Umfang. Danach erhalten Sie ein verbindliches Angebot.",
     details: [
       "Das Erstgespräch ist kostenlos, am Telefon oder persönlich.",
       "Wir sprechen über Ihr Unternehmen, Ihre Kunden und das Ziel der Website.",
@@ -12,29 +12,29 @@ export const steps = [
   },
   {
     title: "Konzept & Design",
-    text: "Wir entwerfen Struktur und Gestaltung und stimmen beides mit Ihnen ab, bevor eine Zeile Code entsteht.",
+    text: "Ich entwerfe Struktur und Gestaltung und stimme beides mit Ihnen ab, bevor eine Zeile Code entsteht.",
     details: [
-      "Wir legen fest, welche Seiten es gibt und was auf ihnen steht.",
+      "Ich lege fest, welche Seiten es gibt und was auf ihnen steht.",
       "Sie sehen Entwürfe für Smartphone und Desktop.",
       "Änderungswünsche fließen ein, bevor entwickelt wird. Das spart später Zeit.",
     ],
   },
   {
     title: "Umsetzung",
-    text: "Wir entwickeln die Website, testen sie auf Smartphone, Tablet und Desktop und prüfen Ladezeit und Barrierefreiheit.",
+    text: "Ich entwickle die Website, teste sie auf Smartphone, Tablet und Desktop und prüfe Ladezeit und Barrierefreiheit.",
     details: [
       "Die Website entsteht mit moderner Technik, ohne Baukasten.",
-      "Wir testen auf verschiedenen Bildschirmgrößen und mit Google Lighthouse.",
+      "Ich teste auf verschiedenen Bildschirmgrößen und mit Google Lighthouse.",
       "Kontaktformular, Impressum und Datenschutzerklärung werden eingebunden.",
     ],
   },
   {
     title: "Start & Betreuung",
-    text: "Wir bringen die Website online und bleiben Ihr Ansprechpartner für alles, was danach kommt.",
+    text: "Ich bringe die Website online und bleibe Ihr Ansprechpartner für alles, was danach kommt.",
     details: [
-      "Wir schalten die Website unter Ihrer Domain frei.",
+      "Ich schalte die Website unter Ihrer Domain frei.",
       "Sitemap und Seitentitel sind vorbereitet, damit Google die Seiten findet.",
-      "Danach sind wir für Änderungen, Updates und neue Seiten da.",
+      "Danach bin ich für Änderungen, Updates und neue Seiten da.",
     ],
   },
 ]
@@ -42,7 +42,7 @@ export const steps = [
 export const qualities = [
   {
     title: "Schnell",
-    text: "Jede Website wird mit Google Lighthouse geprüft. Unser Ziel: mindestens 95 von 100 Punkten.",
+    text: "Jede Website wird mit Google Lighthouse geprüft. Mein Ziel: mindestens 95 von 100 Punkten.",
   },
   {
     title: "Mobil zuerst",
@@ -73,19 +73,19 @@ export const faqs = [
   },
   {
     q: "Wird meine Website bei Google gefunden?",
-    a: "Wir legen die technischen Grundlagen dafür: saubere Struktur, Seitentitel und Beschreibungen, strukturierte Daten, Sitemap und schnelle Ladezeiten. Wie weit oben Sie erscheinen, hängt zusätzlich von Inhalten und Wettbewerb ab. Feste Platzierungen kann seriös niemand versprechen.",
+    a: "Ich lege die technischen Grundlagen dafür: saubere Struktur, Seitentitel und Beschreibungen, strukturierte Daten, Sitemap und schnelle Ladezeiten. Wie weit oben Sie erscheinen, hängt zusätzlich von Inhalten und Wettbewerb ab. Feste Platzierungen kann seriös niemand versprechen.",
   },
   {
     q: "Kann ich Inhalte später selbst ändern?",
-    a: "Änderungen übernehmen wir für Sie im Rahmen der Betreuung, Sie schicken uns einfach eine Nachricht. Ein eigenes Redaktionssystem bauen wir nur ein, wenn Sie es wirklich brauchen, denn es macht die Website langsamer und wartungsintensiver.",
+    a: "Änderungen übernehme ich für Sie im Rahmen der Betreuung, Sie schicken mir einfach eine Nachricht. Ein eigenes Redaktionssystem baue ich nur ein, wenn Sie es wirklich brauchen, denn es macht die Website langsamer und wartungsintensiver.",
   },
   {
     q: "Was brauchen Sie von mir?",
-    a: "Vor allem Ihr Wissen über Ihr Unternehmen und Ihre Kunden. Texte, Fotos und Logo können Sie mitbringen. Wir sagen Ihnen genau, was wann gebraucht wird.",
+    a: "Vor allem Ihr Wissen über Ihr Unternehmen und Ihre Kunden. Texte, Fotos und Logo können Sie mitbringen. Ich sage Ihnen genau, was wann gebraucht wird.",
   },
 ]
 
-/** Was wir für den Start brauchen (Ablauf-Seite) */
+/** Was ich für den Start brauche (Ablauf-Seite) */
 export const needs = [
   {
     title: "Ihr Wissen",
@@ -101,6 +101,6 @@ export const needs = [
   },
   {
     title: "Ihre Domain, falls vorhanden",
-    text: "Wenn Sie schon eine Adresse wie ihre-firma.de haben, nennen Sie uns den Anbieter.",
+    text: "Wenn Sie schon eine Adresse wie ihre-firma.de haben, nennen Sie mir den Anbieter.",
   },
 ]

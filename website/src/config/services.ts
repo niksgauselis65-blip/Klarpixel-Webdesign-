@@ -32,21 +32,21 @@ export const services: Service[] = [
     description:
       "Individuelles Webdesign aus Greven: Farben, Schrift und Aufbau entstehen für Ihr Unternehmen, statt aus einer Vorlage. Klar, mobil und auf Anfragen ausgelegt.",
     heading: "Webdesign, das zu Ihrem Unternehmen passt",
-    lead: "Wir gestalten Ihre Website von Grund auf. Farben, Schrift und Aufbau entstehen für Ihr Unternehmen, nicht aus einer Vorlage von der Stange.",
+    lead: "Ich gestalte Ihre Website von Grund auf. Farben, Schrift und Aufbau entstehen für Ihr Unternehmen, nicht aus einer Vorlage von der Stange.",
     teaser:
       "Ein Design, das zu Ihrem Unternehmen passt, statt einer Vorlage von der Stange. Farben, Schrift und Aufbau entstehen für Sie, klar strukturiert, damit Besucher sofort finden, was sie suchen.",
     includes: [
       {
         title: "Aufbau und Seitenstruktur",
-        text: "Wir legen fest, welche Seiten es gibt, was auf ihnen steht und in welcher Reihenfolge. Besucher finden so ohne Umwege, was sie suchen.",
+        text: "Ich lege fest, welche Seiten es gibt, was auf ihnen steht und in welcher Reihenfolge. Besucher finden so ohne Umwege, was sie suchen.",
       },
       {
         title: "Gestaltung in Ihrer Marke",
-        text: "Farben und Schrift passend zu Ihrem Logo und Ihrem Auftritt. Gibt es noch keine festen Farben, schlagen wir welche vor.",
+        text: "Farben und Schrift passend zu Ihrem Logo und Ihrem Auftritt. Gibt es noch keine festen Farben, schlage ich welche vor.",
       },
       {
         title: "Entwürfe vor der Umsetzung",
-        text: "Sie sehen die Gestaltung für Smartphone und Desktop und stimmen sie mit uns ab, bevor eine Zeile Code entsteht.",
+        text: "Sie sehen die Gestaltung für Smartphone und Desktop und stimmen sie mit mir ab, bevor eine Zeile Code entsteht.",
       },
       {
         title: "Klare Wege zur Anfrage",
@@ -65,17 +65,17 @@ export const services: Service[] = [
     description:
       "Websites mit moderner Technik statt Baukasten: schnell geladen, fürs Smartphone gebaut, auf allen Geräten getestet und datenschutzfreundlich umgesetzt.",
     heading: "Entwicklung: schnell, stabil, ohne Baukasten",
-    lead: "Wir setzen Ihre Website mit moderner Web-Technik um. Ohne Baukasten-Ballast und ohne Sammlung von Erweiterungen, die ständig Updates brauchen.",
+    lead: "Ich setze Ihre Website mit moderner Web-Technik um. Ohne Baukasten-Ballast und ohne Sammlung von Erweiterungen, die ständig Updates brauchen.",
     teaser:
       "Moderne, saubere Technik ohne Baukasten-Ballast. Ihre Website lädt schnell und läuft stabil.",
     includes: [
       {
         title: "Fürs Smartphone gebaut",
-        text: "Die meisten Besucher kommen mit dem Handy. Wir entwickeln zuerst dafür und testen auf Smartphone, Tablet und Desktop.",
+        text: "Die meisten Besucher kommen mit dem Handy. Ich entwickle zuerst dafür und teste auf Smartphone, Tablet und Desktop.",
       },
       {
         title: "Kurze Ladezeiten",
-        text: "Jede Website wird mit Google Lighthouse geprüft. Unser Ziel sind mindestens 95 von 100 Punkten in allen Kategorien.",
+        text: "Jede Website wird mit Google Lighthouse geprüft. Mein Ziel sind mindestens 95 von 100 Punkten in allen Kategorien.",
       },
       {
         title: "Kontaktformular ins Postfach",
@@ -98,7 +98,7 @@ export const services: Service[] = [
     description:
       "Struktur, Seitentitel, strukturierte Daten, Sitemap und schnelle Ladezeiten: die technischen Grundlagen, damit Google Ihre Website versteht.",
     heading: "SEO-Grundlagen, damit Google Ihre Website versteht",
-    lead: "Wir legen die technischen Grundlagen, die Suchmaschinen brauchen, um Ihre Website richtig einzuordnen. Bei jeder Website, ohne Aufpreis-Paket.",
+    lead: "Ich lege die technischen Grundlagen, die Suchmaschinen brauchen, um Ihre Website richtig einzuordnen. Bei jeder Website, ohne Aufpreis-Paket.",
     teaser:
       "Struktur, Seitentitel, strukturierte Daten und Sitemap, damit Google Ihre Website versteht.",
     includes: [
@@ -125,7 +125,7 @@ export const services: Service[] = [
     ],
     note: {
       title: "Ehrlich gesagt",
-      text: "Wie weit oben Sie erscheinen, hängt zusätzlich von Ihren Inhalten und vom Wettbewerb ab. Feste Platzierungen kann seriös niemand versprechen, auch wir nicht.",
+      text: "Wie weit oben Sie erscheinen, hängt zusätzlich von Ihren Inhalten und vom Wettbewerb ab. Feste Platzierungen kann seriös niemand versprechen, auch ich nicht.",
     },
   },
   {
@@ -135,17 +135,17 @@ export const services: Service[] = [
     description:
       "Auch nach dem Start ansprechbar: Änderungen an Inhalten, technische Updates und neue Seiten. Ein fester Ansprechpartner aus Greven für Ihre Website.",
     heading: "Betreuung nach dem Start",
-    lead: "Ihre Website ist nach dem Start nicht fertig, Ihr Unternehmen entwickelt sich weiter. Wir bleiben ansprechbar und kümmern uns um Änderungen und Technik.",
+    lead: "Ihre Website ist nach dem Start nicht fertig, Ihr Unternehmen entwickelt sich weiter. Ich bleibe ansprechbar und kümmere mich um Änderungen und Technik.",
     teaser:
-      "Auch nach dem Start bleiben wir ansprechbar: für Änderungen an Inhalten, technische Updates und neue Seiten. Ihre Website wächst mit Ihrem Unternehmen.",
+      "Auch nach dem Start bleibe ich ansprechbar: für Änderungen an Inhalten, technische Updates und neue Seiten. Ihre Website wächst mit Ihrem Unternehmen.",
     includes: [
       {
         title: "Änderungen an Inhalten",
-        text: "Neue Öffnungszeiten, ein anderes Foto, ein aktualisiertes Angebot: Sie sagen Bescheid, wir passen es an.",
+        text: "Neue Öffnungszeiten, ein anderes Foto, ein aktualisiertes Angebot: Sie sagen Bescheid, ich passe es an.",
       },
       {
         title: "Technische Updates",
-        text: "Wir halten die Technik aktuell, damit Ihre Website sicher und schnell bleibt.",
+        text: "Ich halte die Technik aktuell, damit Ihre Website sicher und schnell bleibt.",
       },
       {
         title: "Neue Seiten und Funktionen",
