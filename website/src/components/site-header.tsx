@@ -15,9 +15,11 @@ import { cn } from "@/lib/utils"
 export function SiteHeader() {
   const pathname = usePathname()
   const scrolled = useScrolled(8)
-  const onDark = useOverDark(pathname === "/")
-  const active = useActiveSection(
-    pathname === "/" ? siteConfig.nav.map((i) => i.href.split("#")[1]) : []
+  // Startseite und Unterseiten beginnen mit dunklem Kopf; Impressum und
+  // Datenschutz nicht. Der Startwert vermeidet ein Aufblitzen beim Laden.
+  const onDark = useOverDark(
+    pathname,
+    !siteConfig.legalNav.some((l) => l.href === pathname)
   )
 
   return (
@@ -58,13 +60,13 @@ export function SiteHeader() {
         <nav aria-label="Hauptnavigation" className="hidden md:block">
           <ul className="flex items-center gap-1 text-sm">
             {siteConfig.nav.map((item) => {
-              const id = item.href.split("#")[1]
-              const isActive = active === id
+              const isActive =
+                pathname === item.href || pathname.startsWith(`${item.href}/`)
               return (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    aria-current={isActive ? "true" : undefined}
+                    aria-current={isActive ? "page" : undefined}
                     className={cn(
                       "block rounded-full px-4 py-2 transition-colors duration-300",
                       onDark
@@ -94,7 +96,7 @@ export function SiteHeader() {
               onDark && "bg-night-foreground text-night hover:bg-white"
             )}
           >
-            <Link href="/#kontakt">
+            <Link href="/kontakt">
               Projekt anfragen
               <ArrowRight
                 className="transition-transform group-hover:translate-x-0.5"
@@ -121,12 +123,13 @@ function useScrolled(threshold: number) {
 }
 
 /** Liegt der Header gerade über einem dunklen Bereich (data-header-dark)? */
-function useOverDark(enabled: boolean) {
-  const [overDark, setOverDark] = useState(enabled)
+function useOverDark(pathname: string, initial: boolean) {
+  const [overDark, setOverDark] = useState(initial)
   useEffect(() => {
-    const areas = enabled
-      ? [...document.querySelectorAll<HTMLElement>("[data-header-dark]")]
-      : []
+    // Bei jedem Seitenwechsel neu suchen: jede Seite hat eigene Bereiche
+    const areas = [
+      ...document.querySelectorAll<HTMLElement>("[data-header-dark]"),
+    ]
     // Dunkel, solange die Unterkante des Headers (64 px) über einem
     // dunklen Bereich liegt.
     const update = () =>
@@ -143,35 +146,6 @@ function useOverDark(enabled: boolean) {
       window.removeEventListener("scroll", update)
       window.removeEventListener("resize", update)
     }
-  }, [enabled])
+  }, [pathname])
   return overDark
-}
-
-/** Welcher Abschnitt ist gerade in der Bildschirmmitte? */
-function useActiveSection(ids: string[]) {
-  const [active, setActive] = useState<string | null>(null)
-  const key = ids.join(",")
-
-  useEffect(() => {
-    const sections = key
-      .split(",")
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null)
-    if (sections.length === 0) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const id = entry.target.id
-          if (entry.isIntersecting) setActive(id)
-          else setActive((current) => (current === id ? null : current))
-        }
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    )
-    sections.forEach((s) => observer.observe(s))
-    return () => observer.disconnect()
-  }, [key])
-
-  return key ? active : null
 }

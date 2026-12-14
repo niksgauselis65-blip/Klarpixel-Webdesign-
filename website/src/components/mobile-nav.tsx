@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { Menu } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -21,6 +21,7 @@ export function MobileNav({ onDark = false }: { onDark?: boolean }) {
   const [open, setOpen] = useState(false)
   const [target, setTarget] = useState<string | null>(null)
   const router = useRouter()
+  const pathname = usePathname()
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -41,7 +42,7 @@ export function MobileNav({ onDark = false }: { onDark?: boolean }) {
         side="right"
         className="w-72"
         // Erst nach dem Schließen navigieren: Sonst setzt der Dialog Fokus
-        // und Scroll-Position zurück und der Sprung zum Abschnitt geht verloren.
+        // auf den Menü-Knopf der alten Seite zurück.
         onCloseAutoFocus={(event) => {
           if (!target) return
           event.preventDefault()
@@ -59,12 +60,18 @@ export function MobileNav({ onDark = false }: { onDark?: boolean }) {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  aria-current={
+                    pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`)
+                      ? "page"
+                      : undefined
+                  }
                   onClick={(event) => {
                     event.preventDefault()
                     setTarget(item.href)
                     setOpen(false)
                   }}
-                  className="block rounded-md px-3 py-3 text-base hover:bg-accent"
+                  className="block rounded-md px-3 py-3 text-base hover:bg-accent aria-[current=page]:bg-accent aria-[current=page]:font-medium"
                 >
                   {item.label}
                 </Link>

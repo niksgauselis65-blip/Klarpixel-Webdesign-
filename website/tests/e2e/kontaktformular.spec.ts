@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/#kontakt")
+  await page.goto("/kontakt")
 })
 
 test("zeigt Fehlermeldungen bei leerem Formular", async ({ page }) => {

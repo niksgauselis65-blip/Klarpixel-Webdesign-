@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 test("FAQ lässt sich öffnen und schließen", async ({ page }) => {
-  await page.goto("/#faq")
+  await page.goto("/faq")
   const item = page.locator("details", { hasText: "Was kostet eine Website?" })
   const question = item.locator("summary")
   const answer = page.getByText("Nach einem kostenlosen Erstgespräch")
@@ -17,7 +17,7 @@ test("FAQ lässt sich öffnen und schließen", async ({ page }) => {
 test("FAQ: immer nur eine Antwort offen, auch per Tastatur", async ({
   page,
 }) => {
-  await page.goto("/#faq")
+  await page.goto("/faq")
   const first = page.locator("details", { hasText: "Was kostet eine Website?" })
   const second = page.locator("details", {
     hasText: "Wie lange dauert es bis zur fertigen Website?",
@@ -33,16 +33,21 @@ test("FAQ: immer nur eine Antwort offen, auch per Tastatur", async ({
   await expect(first).not.toHaveAttribute("open")
 })
 
-test("Hauptnavigation markiert den sichtbaren Abschnitt", async ({
+test("Hauptnavigation markiert die aktuelle Seite", async ({
   page,
   isMobile,
 }) => {
   test.skip(isMobile, "Die Desktop-Navigation ist mobil ausgeblendet")
-  await page.goto("/#ablauf")
+  await page.goto("/leistungen/betreuung")
   const nav = page.getByRole("navigation", { name: "Hauptnavigation" })
+  await expect(nav.getByRole("link", { name: "Leistungen" })).toHaveAttribute(
+    "aria-current",
+    "page"
+  )
+  await page.goto("/ablauf")
   await expect(nav.getByRole("link", { name: "Ablauf" })).toHaveAttribute(
     "aria-current",
-    "true"
+    "page"
   )
   await expect(nav.getByRole("link", { name: "FAQ" })).not.toHaveAttribute(
     "aria-current"
@@ -75,7 +80,7 @@ test.describe("ohne JavaScript", () => {
       "Aus Unschärfe wird Klarheit",
       "Was wir für Sie übernehmen",
       "In vier klaren Schritten online",
-      "Häufige Fragen",
+      "Lassen Sie uns über Ihr Projekt sprechen",
     ]) {
       const heading = page.getByRole("heading", { name })
       await heading.scrollIntoViewIfNeeded()

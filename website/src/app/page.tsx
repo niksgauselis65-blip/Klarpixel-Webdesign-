@@ -1,21 +1,21 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, Mail, Phone, Plus } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
-import { ContactForm } from "@/components/contact-form"
 import { HeroScene } from "@/components/home/hero-scene"
 import { PixelField } from "@/components/home/pixel-field"
 import { LighthouseScores } from "@/components/home/lighthouse-scores"
 import { SampleSite } from "@/components/home/sample-site"
-import {
-  CareIllustration,
-  DesignIllustration,
-  MobileIllustration,
-  SeoIllustration,
-} from "@/components/home/service-illustrations"
 import { FadeIn } from "@/components/motion/fade-in"
+import {
+  CtaBand,
+  DarkLink,
+  Num,
+  SectionHeading,
+  ServiceCards,
+} from "@/components/sections"
+import { qualities, steps } from "@/config/content"
 import { lighthouse } from "@/config/lighthouse"
-import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
@@ -54,52 +54,6 @@ const principles = [
   },
 ]
 
-const services = [
-  {
-    title: "Webdesign",
-    text: "Ein Design, das zu Ihrem Unternehmen passt, statt einer Vorlage von der Stange. Farben, Schrift und Aufbau entstehen für Sie, klar strukturiert, damit Besucher sofort finden, was sie suchen.",
-    illustration: <DesignIllustration />,
-    className: "lg:col-span-4",
-  },
-  {
-    title: "Entwicklung",
-    text: "Moderne, saubere Technik ohne Baukasten-Ballast. Ihre Website lädt schnell und läuft stabil.",
-    illustration: <MobileIllustration />,
-    className: "lg:col-span-2",
-  },
-  {
-    title: "SEO-Grundlagen",
-    text: "Struktur, Seitentitel, strukturierte Daten und Sitemap, damit Google Ihre Website versteht.",
-    illustration: <SeoIllustration />,
-    className: "lg:col-span-2",
-  },
-  {
-    title: "Betreuung",
-    text: "Auch nach dem Start bleiben wir ansprechbar: für Änderungen an Inhalten, technische Updates und neue Seiten. Ihre Website wächst mit Ihrem Unternehmen.",
-    illustration: <CareIllustration />,
-    className: "lg:col-span-4",
-  },
-]
-
-const steps = [
-  {
-    title: "Kennenlernen",
-    text: "Im Erstgespräch klären wir Ziele, Zielgruppe und Umfang. Danach erhalten Sie ein verbindliches Angebot.",
-  },
-  {
-    title: "Konzept & Design",
-    text: "Wir entwerfen Struktur und Gestaltung und stimmen beides mit Ihnen ab, bevor eine Zeile Code entsteht.",
-  },
-  {
-    title: "Umsetzung",
-    text: "Wir entwickeln die Website, testen sie auf Smartphone, Tablet und Desktop und prüfen Ladezeit und Barrierefreiheit.",
-  },
-  {
-    title: "Start & Betreuung",
-    text: "Wir bringen die Website online und bleiben Ihr Ansprechpartner für alles, was danach kommt.",
-  },
-]
-
 const scores = [
   { label: "Performance", value: lighthouse.mobile.performance },
   { label: "Barrierefreiheit", value: lighthouse.mobile.accessibility },
@@ -107,68 +61,9 @@ const scores = [
   { label: "SEO", value: lighthouse.mobile.seo },
 ]
 
-const qualities = [
-  {
-    title: "Schnell",
-    text: "Jede Website wird mit Google Lighthouse geprüft. Unser Ziel: mindestens 95 von 100 Punkten.",
-  },
-  {
-    title: "Mobil zuerst",
-    text: "Gestaltet fürs Smartphone, wo die meisten Ihrer Besucher sind, getestet auf allen Bildschirmgrößen.",
-  },
-  {
-    title: "Barrierearm",
-    text: "Gute Kontraste, Tastaturbedienung und klare Struktur, damit alle Menschen Ihre Website nutzen können.",
-  },
-  {
-    title: "Datenschutz",
-    text: "Schriften werden selbst ausgeliefert, keine Tracker ohne Einwilligung. Impressum und Datenschutz gehören dazu.",
-  },
-]
-
-const faqs = [
-  {
-    q: "Was kostet eine Website?",
-    a: "Das hängt vom Umfang ab, also von Anzahl der Seiten, Funktionen und Inhalten. Nach einem kostenlosen Erstgespräch erhalten Sie ein verbindliches Angebot, damit Sie genau wissen, woran Sie sind.",
-  },
-  {
-    q: "Wie lange dauert es bis zur fertigen Website?",
-    a: "Das richtet sich nach Umfang und danach, wie schnell Texte und Bilder vorliegen. Einen konkreten Zeitplan legen wir gemeinsam im Angebot fest.",
-  },
-  {
-    q: "Nutzen Sie Baukästen wie WordPress-Themes oder Wix?",
-    a: "Nein. Jede Website wird individuell gestaltet und mit modernen Werkzeugen entwickelt. Das sorgt für kurze Ladezeiten und ein Design, das wirklich zu Ihnen passt.",
-  },
-  {
-    q: "Wird meine Website bei Google gefunden?",
-    a: "Wir legen die technischen Grundlagen dafür: saubere Struktur, Seitentitel und Beschreibungen, strukturierte Daten, Sitemap und schnelle Ladezeiten. Wie weit oben Sie erscheinen, hängt zusätzlich von Inhalten und Wettbewerb ab. Feste Platzierungen kann seriös niemand versprechen.",
-  },
-  {
-    q: "Was brauchen Sie von mir?",
-    a: "Vor allem Ihr Wissen über Ihr Unternehmen und Ihre Kunden. Texte, Fotos und Logo können Sie mitbringen. Wir sagen Ihnen genau, was wann gebraucht wird.",
-  },
-]
-
 export default function HomePage() {
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  }
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-
       {/* ---------- Hero ---------- */}
       {/* Abendszene aus Pixeln (Motiv), Text links auf ruhigem Himmel, die
           Beispiel-Website ragt von unten ins Bild. Liegt hinter dem Header,
@@ -190,22 +85,10 @@ export default function HomePage() {
               optimiert und so gebaut, dass Google sie versteht.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Link
-                href="#kontakt"
-                className="group inline-flex h-12 items-center gap-2 rounded-lg bg-night-foreground px-6 text-base font-medium text-night transition-colors hover:bg-white focus-visible:ring-[3px] focus-visible:ring-white/40 focus-visible:outline-none active:scale-[0.98]"
-              >
+              <DarkLink href="/kontakt" primary>
                 Projekt anfragen
-                <ArrowRight
-                  className="size-4 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
-              <Link
-                href="#leistungen"
-                className="inline-flex h-12 items-center rounded-lg border border-white/10 bg-night-raised px-6 text-base font-medium transition-colors hover:bg-[#232836] focus-visible:ring-[3px] focus-visible:ring-white/40 focus-visible:outline-none active:scale-[0.98]"
-              >
-                Leistungen ansehen
-              </Link>
+              </DarkLink>
+              <DarkLink href="/leistungen">Leistungen ansehen</DarkLink>
             </div>
           </div>
           <HeroScene className="-mx-4 sm:-mx-6 lg:absolute lg:top-6 lg:right-0 lg:mx-0 lg:w-[clamp(34rem,50vw,44rem)]" />
@@ -264,40 +147,21 @@ export default function HomePage() {
       </section>
 
       {/* ---------- Leistungen ---------- */}
-      <section id="leistungen" className="border-t bg-muted">
+      <section className="border-t bg-muted">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32">
           <SectionHeading
             title="Was wir für Sie übernehmen"
             text="Design, Entwicklung, die Grundlagen für Google und die Pflege danach. Alles aus einer Hand."
           />
-          <ul className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6">
-            {services.map((s, i) => (
-              <FadeIn
-                key={s.title}
-                as="li"
-                delay={(i % 2) * 0.08}
-                className={s.className}
-              >
-                <div className="flex h-full flex-col gap-8 rounded-[20px] border bg-card p-6 sm:p-7">
-                  {s.illustration}
-                  <div className="mt-auto">
-                    <h3 className="text-xl font-medium">{s.title}</h3>
-                    <p className="mt-2 leading-relaxed text-muted-foreground">
-                      {s.text}
-                    </p>
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
-          </ul>
+          <div className="mt-14">
+            <ServiceCards />
+          </div>
+          <MoreLink href="/leistungen">Alle Leistungen im Überblick</MoreLink>
         </div>
       </section>
 
       {/* ---------- Ablauf ---------- */}
-      <section
-        id="ablauf"
-        className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32"
-      >
+      <section className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32">
         <SectionHeading
           title="In vier klaren Schritten online"
           text="Sie wissen jederzeit, wo Ihr Projekt steht und was als Nächstes passiert."
@@ -318,6 +182,7 @@ export default function HomePage() {
             </FadeIn>
           ))}
         </ol>
+        <MoreLink href="/ablauf">Der Ablauf im Detail</MoreLink>
       </section>
 
       {/* ---------- Qualität ---------- */}
@@ -360,147 +225,28 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---------- FAQ ---------- */}
-      <section
-        id="faq"
-        className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:py-32 lg:gap-20"
-      >
-        <div className="md:sticky md:top-28 md:self-start">
-          <SectionHeading
-            title="Häufige Fragen"
-            text="Ihre Frage ist nicht dabei? Rufen Sie an oder schreiben Sie uns."
-          />
-          <ContactLinks className="mt-8 hidden md:grid" />
-        </div>
-        <FadeIn>
-          {/* Natives <details>: funktioniert ohne JavaScript, die Browsersuche
-              findet auch zugeklappte Antworten; `name` lässt immer nur eine
-              Antwort offen. */}
-          <div className="border-t">
-            {faqs.map((f) => (
-              <details
-                key={f.q}
-                name="faq"
-                className="kp-details group border-b"
-              >
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 rounded-md py-6 text-left text-lg font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <Plus
-                    aria-hidden="true"
-                    className="mt-1.5 size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-45"
-                  />
-                </summary>
-                <p className="pr-10 pb-6 leading-relaxed text-muted-foreground">
-                  {f.a}
-                </p>
-              </details>
-            ))}
-          </div>
-        </FadeIn>
-      </section>
-
-      {/* ---------- Kontakt ---------- */}
-      <section id="kontakt" className="border-t bg-muted">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 md:grid-cols-[1fr_1.35fr] md:py-32">
-          <div>
-            <SectionHeading
-              title="Lassen Sie uns über Ihr Projekt sprechen"
-              text="Erzählen Sie kurz von Ihrem Vorhaben. Wir melden uns und vereinbaren ein unverbindliches Erstgespräch."
-            />
-            <ol className="mt-10 grid gap-4">
-              {[
-                "Sie schreiben uns, worum es geht",
-                "Wir vereinbaren ein kostenloses Erstgespräch",
-                "Sie erhalten ein verbindliches Angebot",
-              ].map((t, i) => (
-                <li key={t} className="flex items-center gap-3">
-                  <Num n={i + 1} />
-                  {t}
-                </li>
-              ))}
-            </ol>
-            <ContactLinks className="mt-10" />
-          </div>
-          <FadeIn>
-            <div className="rounded-[20px] border bg-card p-6 sm:p-9">
-              <ContactForm />
-            </div>
-          </FadeIn>
-        </div>
-      </section>
+      <CtaBand />
     </>
   )
 }
 
-function SectionHeading({
-  title,
-  text,
-  dark,
-  className,
+function MoreLink({
+  href,
+  children,
 }: {
-  title: string
-  text?: string
-  dark?: boolean
-  className?: string
+  href: string
+  children: React.ReactNode
 }) {
   return (
-    <FadeIn className={cn("max-w-2xl", className)}>
-      <h2 className="text-3xl leading-[1.1] font-medium tracking-[-0.03em] sm:text-5xl">
-        {title}
-      </h2>
-      {text && (
-        <p
-          className={cn(
-            "mt-5 text-lg leading-relaxed",
-            dark ? "text-white/70" : "text-muted-foreground"
-          )}
-        >
-          {text}
-        </p>
-      )}
-    </FadeIn>
-  )
-}
-
-function ContactLinks({ className }: { className?: string }) {
-  return (
-    <ul className={cn("grid gap-3 font-medium", className)}>
-      <li>
-        <a
-          href={`mailto:${siteConfig.contact.email}`}
-          className="inline-flex items-center gap-2 break-all underline-offset-4 hover:underline"
-        >
-          <Mail
-            className="size-4 shrink-0 text-muted-foreground"
-            aria-hidden="true"
-          />
-          {siteConfig.contact.email}
-        </a>
-      </li>
-      <li>
-        <a
-          href={`tel:${siteConfig.contact.phone}`}
-          className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
-        >
-          <Phone
-            className="size-4 shrink-0 text-muted-foreground"
-            aria-hidden="true"
-          />
-          {siteConfig.contact.phoneDisplay}
-        </a>
-      </li>
-    </ul>
-  )
-}
-
-/** Pinke Nummer: das Signal-Pixel der Marke, für Reihenfolgen. */
-function Num({ n }: { n: number }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="flex size-6 shrink-0 items-center justify-center rounded-[6px] bg-primary font-mono text-xs text-white"
+    <Link
+      href={href}
+      className="group mt-10 inline-flex items-center gap-2 font-medium underline-offset-4 hover:underline"
     >
-      {n}
-    </span>
+      {children}
+      <ArrowRight
+        className="size-4 transition-transform group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
+    </Link>
   )
 }

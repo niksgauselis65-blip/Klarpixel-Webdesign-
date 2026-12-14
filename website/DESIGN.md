@@ -45,6 +45,15 @@ sie ist eine Kundenseite, kein Teil unserer Oberfläche.
   pinkem Pixel-Knoten (7 px).
 - **Karte / Fenster**: Radius 20 px (innen 14 px), 1 px Rand, kein großer Schatten.
 - **Listen**: Trennlinien statt Kästen (FAQ, Ablauf, Qualität, Fakten).
+- **Seitenkopf** (Unterseiten): Nacht-Fläche wie der Hero, ruhiges Pixelraster ohne Bewegung, Brotkrumen, eine h1,
+  Einleitung, höchstens zwei Knöpfe. Das bewegte Pixelfeld gibt es nur auf der Startseite.
+- **Abschluss**: Jede Seite außer Kontakt endet mit demselben Aufruf („Projekt anfragen“, E-Mail, Telefon).
+
+## Seiten
+
+Startseite (Überblick, verlinkt weiter) · Leistungen mit je einer Seite pro Leistung (`src/config/services.ts`) ·
+Ablauf · FAQ · Kontakt · Impressum · Datenschutz. Gemeinsame Texte in `src/config/content.ts`, Bausteine in
+`src/components/sections.tsx`. Neue Seite: in `sitemap.ts` und im Test `seiten.spec.ts` eintragen.
 
 ## Raster und Abstand
 

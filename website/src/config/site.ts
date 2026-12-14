@@ -40,10 +40,10 @@ export const siteConfig = {
     },
   },
   nav: [
-    { label: "Leistungen", href: "/#leistungen" },
-    { label: "Ablauf", href: "/#ablauf" },
-    { label: "FAQ", href: "/#faq" },
-    { label: "Kontakt", href: "/#kontakt" },
+    { label: "Leistungen", href: "/leistungen" },
+    { label: "Ablauf", href: "/ablauf" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Kontakt", href: "/kontakt" },
   ],
   legalNav: [
     { label: "Impressum", href: "/impressum" },
