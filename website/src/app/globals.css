@@ -258,6 +258,27 @@
   z-index: 1;
 }
 
+.kp-theme-switching *:not(.kp-theme-icon),
+.kp-theme-switching *::before,
+.kp-theme-switching *::after {
+  transition: none !important;
+}
+
+/* Kontaktformular: fehlerhaftes Feld kurz schütteln, damit es auffällt */
+.kp-form [aria-invalid="true"] {
+  animation: kp-shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes kp-shake {
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
 /* Sonne und Mond im Schalter */
 .kp-theme-icon {
   transition:
@@ -277,7 +298,8 @@
   .kp-theme-icon {
     transition: none;
   }
-  .kp-pixel {
+  .kp-pixel,
+  .kp-form [aria-invalid="true"] {
     animation: none;
   }
   .kp-arrive,

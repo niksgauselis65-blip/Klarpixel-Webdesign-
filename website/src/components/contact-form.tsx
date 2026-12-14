@@ -79,7 +79,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="grid gap-5"
+      className="kp-form grid gap-5"
       aria-describedby={serverError ? "form-error" : undefined}
     >
       <div className="grid gap-5 sm:grid-cols-2">

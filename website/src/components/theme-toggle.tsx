@@ -15,12 +15,20 @@ import { cn } from "@/lib/utils"
  */
 export function ThemeToggle({ onDark = false }: { onDark?: boolean }) {
   function apply() {
-    const dark = document.documentElement.classList.toggle("dark")
+    // Während des Wechsels alle CSS-Übergänge aus, sonst blenden Flächen
+    // einzeln und zeitversetzt um (wirkt fehlerhaft). Nur Sonne/Mond drehen.
+    const root = document.documentElement
+    root.classList.add("kp-theme-switching")
+    const dark = root.classList.toggle("dark")
     try {
       localStorage.setItem("theme", dark ? "dark" : "light")
     } catch {
       // Ohne Speicher gilt die Wahl nur für diesen Besuch.
     }
+    // Erst nach dem nächsten Bild wieder freigeben, wenn die Farben stehen
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => root.classList.remove("kp-theme-switching"))
+    )
   }
 
   function toggle(event: React.MouseEvent<HTMLButtonElement>) {

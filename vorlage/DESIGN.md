@@ -26,6 +26,10 @@ Zwei bis vier Seiten, die gefallen, und **welche Eigenschaft** jeweils übernomm
 
 Kontraste nach WCAG AA prüfen und hier eintragen.
 
+Faustregel: zwei ruhige Grundfarben aus der Welt des Kunden (Material, Ort, Produkt) und genau eine
+Signalfarbe, die dagegen absticht. Die Signalfarbe nur dort einsetzen, wo der Blick zuerst hin soll
+(Hauptbutton, Angebot, Telefonnummer), sonst verliert sie ihre Wirkung.
+
 ## Schrift
 
 Schriften (selbst gehostet über `next/font`), Schnitte, Größen für H1, H2, Fließtext.

@@ -11,7 +11,8 @@ export const contactSchema = z.object({
     .check(
       z.trim(),
       z.minLength(2, { error: "Bitte geben Sie Ihren Namen ein." }),
-      z.maxLength(100, { error: "Der Name ist zu lang." })
+      z.maxLength(100, { error: "Der Name ist zu lang." }),
+      z.regex(/^[^\r\n]*$/, { error: "Bitte nur eine Zeile." })
     ),
   email: z.email({ error: "Bitte geben Sie eine gültige E-Mail-Adresse ein." }),
   phone: z.optional(
